@@ -1,0 +1,5838 @@
+{
+  "API-BKG-01": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-01] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-01] S01 POST create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-01] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-01] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-02": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-02] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-02] S01 POST booking with reversed dates",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-02] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-02] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-03": {
+    "failures": [
+      {
+        "assertion": "no booking row left behind (atomic)",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-03] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-03] S01 POST booking room_count=11",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-03] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-03] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-04": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-04] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-04] S01 POST booking num_guests=9",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-04] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-04] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-05": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-05] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-05] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-05] S02 GET bookings ?email=",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-05] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-05] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-BKG-06": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-06] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-06] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-06] S02 GET booking detail",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-06] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-06] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-07": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-07] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-07] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-07] S02 POST cancel booking",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-07] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-07] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-BKG-08": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-08] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-08] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-08] S02 POST cancel #1",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-08] S03 POST cancel #2",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-08] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-08] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 8,
+    "status": "PASS"
+  },
+  "API-BKG-09": {
+    "failures": [
+      {
+        "assertion": "stock back to 10",
+        "message": "expected 9 to deeply equal 10"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-09] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-09] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-09] S02 POST cancel booking",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-09] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-09] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-10": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-10] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-10] S01 POST cancel 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-BKG-10] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-10] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-11": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-11] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-11] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-11] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-11] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-12": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-12] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-12] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-12] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-12] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-13": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-13] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-13] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-13] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-13] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-14": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-14] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-14] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-14] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-14] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-15": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-15] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-15] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-15] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-15] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-16": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-16] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-16] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-16] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-16] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-17": {
+    "failures": [
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-17] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-17] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-17] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-17] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-18": {
+    "failures": [
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-18] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-18] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-18] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-18] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-19": {
+    "failures": [
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-19] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-19] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-19] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-19] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-20": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-20] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-20] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-20] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-20] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-21": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-21] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-21] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-21] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-21] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-22": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-22] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-22] S01 POST booking",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-22] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-22] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-23": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-23] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-23] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-23] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-23] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-24": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-24] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-24] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-24] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-24] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-25": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-25] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-25] S01 POST booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-25] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-25] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-26": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-26] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-26] S01 POST booking final_price=1",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-26] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-26] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-27": {
+    "failures": [
+      {
+        "assertion": "HTTP 201",
+        "message": "expected response to have status code 201 but got 500"
+      },
+      {
+        "assertion": "row count = 2",
+        "message": "expected 1 to deeply equal 2"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-27] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-27] S01 POST booking list",
+        "status": 500
+      },
+      {
+        "name": "[API-BKG-27] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-27] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-28": {
+    "failures": [
+      {
+        "assertion": "HTTP 201",
+        "message": "expected response to have status code 201 but got 400"
+      },
+      {
+        "assertion": "row count = 2",
+        "message": "expected 1 to deeply equal 2"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-28] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-28] S01 POST booking 10 rooms (period 1)",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-28] S02 POST booking 1 room (period 2)",
+        "status": 400
+      },
+      {
+        "name": "[API-BKG-28] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-28] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-29": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-29] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-29] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-29] S02 GET bookings",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-29] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-29] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-30": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-30] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-30] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-30] S02 GET bookings",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-30] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-30] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-31": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-31] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-31] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-31] S02 GET bookings",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-31] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-31] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-32": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-32] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-32] S01 GET booking 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-BKG-32] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-32] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-33": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-33] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-33] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-33] S02 PATCH booking",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-33] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-33] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-34": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-34] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-34] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-34] S02 PATCH booking",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-34] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-34] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-35": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-35] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-35] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-35] S02 PATCH booking",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-35] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-35] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-36": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 204"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-36] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-36] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-36] S02 DELETE booking",
+        "status": 204
+      },
+      {
+        "name": "[API-BKG-36] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-36] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-37": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "status = 1",
+        "message": "expected 3 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-37] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-37] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-37] S02 POST cancel",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-37] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-37] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-38": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-38] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-38] S01 GET refund-policies",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-38] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-38] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-39": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-39] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-39] S01 POST policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-39] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-39] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-BKG-40": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-40] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-40] S01 POST policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-40] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-40] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-41": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-41] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-41] S01 POST policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-41] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-41] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-42": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 201"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-42] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-42] S01 POST policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-42] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-42] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-BKG-43": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-43] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-43] S01 Precondition - create policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-43] S02 GET ?service_type=2",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-43] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-43] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-44": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-44] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-44] S01 Precondition - create policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-44] S02 DELETE policy",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-44] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-44] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-45": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-45] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-45] S01 Precondition - create policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-45] S02 PATCH policy",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-45] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-45] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-BKG-46": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-46] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-46] S01 Precondition - create policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-46] S02 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-46] S03 POST cancel",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-46] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-46] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-BKG-47": {
+    "failures": [
+      {
+        "assertion": "HTTP 200",
+        "message": "expected response to have status code 200 but got 500"
+      },
+      {
+        "assertion": "status = 3",
+        "message": "expected 1 to deeply equal 3"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-47] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-47] S01 Precondition - create policy",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-47] S02 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-47] S03 POST cancel",
+        "status": 500
+      },
+      {
+        "name": "[API-BKG-47] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-47] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "FAIL"
+  },
+  "API-BKG-48": {
+    "failures": [
+      {
+        "assertion": "payment_status (CANCELLED) = 4",
+        "message": "expected 7 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-48] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-48] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-48] S02 POST cancel",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-48] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-48] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-BKG-49": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-49] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-49] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-49] S02 PATCH guest",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-49] S03 POST payment",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-49] S04 POST confirm_cash",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-49] S05 POST cancel",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-49] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-49] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 9,
+    "status": "PASS"
+  },
+  "API-BKG-50": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-BKG-50] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-50] S01 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-50] S02 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-50] S03 Precondition - create hotel booking",
+        "status": 201
+      },
+      {
+        "name": "[API-BKG-50] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-BKG-50] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-HTL-01": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-01] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-01] S01 GET hotel list",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-01] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-01] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-02": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-02] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-02] S01 GET hotel detail",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-02] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-02] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-03": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-03] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-03] S01 GET hotel 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-HTL-03] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-03] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-04": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-04] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-04] S01 POST create hotel",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-04] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-04] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-05": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-05] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-05] S01 POST create hotel without name",
+        "status": 400
+      },
+      {
+        "name": "[API-HTL-05] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-05] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-06": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-06] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-06] S01 POST create hotel anonymous",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-06] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-06] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-07": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-07] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-07] S01 PATCH hotel name",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-07] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-07] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-08": {
+    "failures": [
+      {
+        "assertion": "HTTP 200",
+        "message": "expected response to have status code 200 but got 500"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-08] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-08] S01 GET search hotel_name=Grand",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-08] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-08] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-HTL-09": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-09] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-09] S01 POST interaction upsert",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-09] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-09] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-10": {
+    "failures": [
+      {
+        "assertion": "HTTP 400 or 404 (controlled error)",
+        "message": "expected 500 to be one of [ 400, 404 ]"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-10] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-10] S01 POST upsert hotel 999999",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-10] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-10] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-11": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-11] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-11] S01 GET list",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-11] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-11] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-12": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-12] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-12] S01 GET list",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-12] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-12] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-13": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-13] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-13] S01 GET list",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-13] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-13] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-14": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-14] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-14] S01 GET list",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-14] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-14] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-15": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-15] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-15] S01 GET page 99",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-15] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-15] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-16": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-16] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-16] S01 GET list ?name",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-16] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-16] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-17": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-17] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-17] S01 GET list ?name",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-17] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-17] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-18": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-18] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-18] S01 GET list ?name",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-18] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-18] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-19": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-19] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-19] S01 GET list ?name",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-19] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-19] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-20": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-20] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-20] S01 GET list ?cityId",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-20] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-20] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-21": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-21] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-21] S01 GET list ?ownerId",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-21] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-21] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-22": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-22] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-22] S01 GET list ?sort",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-22] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-22] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-23": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-23] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-23] S01 GET list ?sort",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-23] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-23] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-24": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-24] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-24] S01 GET detail",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-24] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-24] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-25": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-25] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-25] S01 GET detail",
+        "status": 404
+      },
+      {
+        "name": "[API-HTL-25] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-25] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-26": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-26] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-26] S01 GET detail",
+        "status": 404
+      },
+      {
+        "name": "[API-HTL-26] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-26] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-27": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-27] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-27] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-27] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-27] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-28": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-28] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-28] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-HTL-28] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-28] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-29": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-29] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-29] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-HTL-29] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-29] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-30": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 30",
+        "message": "expected 31 to deeply equal 30"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-30] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-30] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-30] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-30] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-31": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 30",
+        "message": "expected 31 to deeply equal 30"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-31] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-31] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-31] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-31] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-32": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 30",
+        "message": "expected 31 to deeply equal 30"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-32] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-32] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-32] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-32] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-33": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-33] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-33] S01 POST create",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-33] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-33] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-34": {
+    "failures": [
+      {
+        "assertion": "HTTP 403",
+        "message": "expected response to have status code 403 but got 200"
+      },
+      {
+        "assertion": "row count = 30",
+        "message": "expected 31 to deeply equal 30"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-34] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-34] S01 POST create as customer",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-34] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-34] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-35": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-35] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-35] S01 PATCH not-image",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-35] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-35] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-36": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-36] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-36] S01 PATCH not-image",
+        "status": 400
+      },
+      {
+        "name": "[API-HTL-36] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-36] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-37": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-37] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-37] S01 PATCH update",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-37] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-37] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-38": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-38] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-38] S01 DELETE",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-38] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-38] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-39": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-39] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-39] S01 DELETE 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-HTL-39] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-39] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-40": {
+    "failures": [
+      {
+        "assertion": "HTTP 403",
+        "message": "expected response to have status code 403 but got 204"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-40] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-40] S01 DELETE as customer",
+        "status": 204
+      },
+      {
+        "name": "[API-HTL-40] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-40] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-41": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-41] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-41] S01 DELETE image",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-41] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-41] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-42": {
+    "failures": [
+      {
+        "assertion": "API total equals DB count",
+        "message": "expected 3 to deeply equal 30"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-42] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-42] S01 GET by-city",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-42] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-42] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-43": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-43] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-43] S01 GET by-city 999999",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-43] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-43] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-HTL-44": {
+    "failures": [
+      {
+        "assertion": "HTTP 200",
+        "message": "expected response to have status code 200 but got 500"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-44] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-44] S01 GET search",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-44] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-44] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-45": {
+    "failures": [
+      {
+        "assertion": "HTTP 200",
+        "message": "expected response to have status code 200 but got 500"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-45] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-45] S01 GET search",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-45] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-45] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-46": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-46] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-46] S01 GET interaction",
+        "status": 404
+      },
+      {
+        "name": "[API-HTL-46] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-46] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-47": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-47] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-47] S01 POST upsert",
+        "status": 401
+      },
+      {
+        "name": "[API-HTL-47] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-47] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-48": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-48] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-48] S01 POST upsert",
+        "status": 400
+      },
+      {
+        "name": "[API-HTL-48] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-48] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-HTL-49": {
+    "failures": [
+      {
+        "assertion": "HTTP [400]",
+        "message": "expected 500 to be one of [ 400 ]"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-49] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-49] S01 POST upsert",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-49] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-49] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-HTL-50": {
+    "failures": [
+      {
+        "assertion": "HTTP [400]",
+        "message": "expected 500 to be one of [ 400 ]"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-HTL-50] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-50] S01 POST upsert",
+        "status": 500
+      },
+      {
+        "name": "[API-HTL-50] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-HTL-50] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-01": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-01] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-01] S01 GET promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-01] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-01] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-02": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-02] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-02] S01 GET promotion detail",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-02] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-02] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-03": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-03] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-03] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-03] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-03] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-04": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-04] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-04] S01 POST create-details rooms=[]",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-04] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-04] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-05": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "no row",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-05] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-05] S01 POST create-details reversed dates",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-05] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-05] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-06": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "no row",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-06] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-06] S01 POST create-details 101%",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-06] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-06] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-07": {
+    "failures": [
+      {
+        "assertion": "HTTP 201",
+        "message": "expected response to have status code 201 but got 500"
+      },
+      {
+        "assertion": "row stored with 15%",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-07] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-07] S01 POST create-details without amount",
+        "status": 500
+      },
+      {
+        "name": "[API-PRM-07] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-07] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-08": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-08] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-08] S01 POST create-details type=boat",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-08] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-08] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-09": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 201"
+      },
+      {
+        "assertion": "no row",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-09] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-09] S01 POST create-details anonymous",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-09] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-09] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-10": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-10] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-10] S01 POST booking on promoted room",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-10] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-10] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-11": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-11] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-11] S01 GET promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-11] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-11] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-12": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-12] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-12] S01 GET promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-12] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-12] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-13": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-13] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-13] S01 GET promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-13] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-13] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-14": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-14] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-14] S01 GET promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-14] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-14] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-15": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-15] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-15] S01 GET ?sort=title-asc",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-15] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-15] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-16": {
+    "failures": [
+      {
+        "assertion": "HTTP [200, 400]",
+        "message": "expected 500 to be one of [ 200, 400 ]"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-16] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-16] S01 GET ?sort=hacker-desc",
+        "status": 500
+      },
+      {
+        "name": "[API-PRM-16] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-16] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-17": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-17] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-17] S01 GET detail",
+        "status": 404
+      },
+      {
+        "name": "[API-PRM-17] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-17] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-18": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-18] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-18] S01 GET detail",
+        "status": 404
+      },
+      {
+        "name": "[API-PRM-18] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-18] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-19": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-19] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-19] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-19] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-19] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-20": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-20] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-20] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-20] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-20] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-21": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-21] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-21] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-21] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-21] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-22": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-22] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-22] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-22] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-22] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-23": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-23] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-23] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-23] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-23] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-24": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-24] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-24] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-24] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-24] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-25": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-25] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-25] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-25] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-25] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-26": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-26] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-26] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-26] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-26] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-27": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-27] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-27] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-27] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-27] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-28": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 4",
+        "message": "expected 5 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-28] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-28] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-28] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-28] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-29": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 4",
+        "message": "expected 5 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-29] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-29] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-29] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-29] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-30": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-30] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-30] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-30] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-30] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-31": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-31] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-31] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-31] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-31] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-32": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 201"
+      },
+      {
+        "assertion": "row count = 4",
+        "message": "expected 5 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-32] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-32] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-32] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-32] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-33": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-33] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-33] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-33] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-33] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-34": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-34] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-34] S01 POST create-details",
+        "status": 201
+      },
+      {
+        "name": "[API-PRM-34] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-34] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-35": {
+    "failures": [
+      {
+        "assertion": "row count = 4",
+        "message": "expected 5 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-35] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-35] S01 POST create-details",
+        "status": 400
+      },
+      {
+        "name": "[API-PRM-35] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-35] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-36": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-36] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-36] S01 GET promotions-admin",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-36] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-36] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-37": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-37] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-37] S01 PATCH promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-37] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-37] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-38": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-38] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-38] S01 PATCH promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-38] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-38] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-39": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-39] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-39] S01 PATCH promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-39] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-39] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-40": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 4",
+        "message": "expected 3 to deeply equal 4"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-40] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-40] S01 DELETE promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-40] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-40] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-41": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-41] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-41] S01 DELETE promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-41] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-41] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-42": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-42] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-42] S01 GET room-promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-42] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-42] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-43": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-43] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-43] S01 POST room-promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-43] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-43] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-44": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected 2 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-44] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-44] S01 POST #1",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-44] S02 POST #2",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-44] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-44] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-PRM-45": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-45] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-45] S01 POST room-promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-45] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-45] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-PRM-46": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-46] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-46] S01 Precondition - link room",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-46] S02 PATCH room-promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-46] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-46] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-47": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-47] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-47] S01 Precondition - link room",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-47] S02 DELETE room-promotion",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-47] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-47] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-PRM-48": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-48] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-48] S01 GET car-promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-48] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-48] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-49": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-49] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-49] S01 GET flight-promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-49] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-49] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-PRM-50": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-PRM-50] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-50] S01 GET activity-promotions",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-50] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-PRM-50] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-REV-01": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-01] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-01] S01 List hotel reviews",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-01] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-01] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-REV-02": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-02] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-02] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-02] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-02] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-REV-03": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-03] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-03] S01 Guest submits review",
+        "status": 401
+      },
+      {
+        "name": "[API-REV-03] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-03] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-REV-04": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no review inserted",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-04] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-04] S01 Customer submits invalid rating",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-04] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-04] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-REV-05": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no review inserted",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-05] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-05] S01 Customer submits invalid rating",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-05] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-05] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-REV-06": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no review inserted",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-06] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-06] S01 Customer submits blank comment",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-06] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-06] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-REV-07": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no review inserted",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-07] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-07] S01 Customer submits blank comment",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-07] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-07] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-REV-08": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-08] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-08] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-08] S02 Author updates comment",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-08] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-08] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-REV-09": {
+    "failures": [
+      {
+        "assertion": "ownership denied",
+        "message": "expected 200 to be one of [ 403, 404 ]"
+      },
+      {
+        "assertion": "review unchanged",
+        "message": "expected 'API unauthorized edit' to deeply equal 'API review original'"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-09] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-09] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-09] S02 Other owner attempts edit",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-09] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-09] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-REV-10": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-10] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-10] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-10] S02 Author deletes review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-10] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-10] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-REV-11": {
+    "failures": [
+      {
+        "assertion": "ownership denied",
+        "message": "expected 200 to be one of [ 403, 404 ]"
+      },
+      {
+        "assertion": "review retained",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-11] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-11] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-11] S02 Other owner attempts deletion",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-11] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-11] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "FAIL"
+  },
+  "API-REV-12": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-12] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-12] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-12] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-12] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-REV-13": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-13] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-13] S01 Customer creates own review",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-13] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-13] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-REV-14": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-REV-14] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-14] S01 Get nonexistent review",
+        "status": 404
+      },
+      {
+        "name": "[API-REV-14] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-REV-14] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-01": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-01] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-01] S01 GET rooms by hotel",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-01] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-01] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-ROM-02": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-02] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-02] S01 GET rooms adults=4",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-02] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-02] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-ROM-03": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-03] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-03] S01 GET room search no param",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-03] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-03] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-ROM-04": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-04] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-04] S01 POST create room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-04] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-04] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-05": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-05] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-05] S01 POST create room price='abc'",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-05] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-05] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-ROM-06": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no row",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-06] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-06] S01 POST create room price=-1",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-06] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-06] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-07": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "no row",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-07] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-07] S01 POST create room 5/2",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-07] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-07] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-08": {
+    "failures": [
+      {
+        "assertion": "price updated, 2 images kept",
+        "message": "expected +0 to deeply equal 2"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-08] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-08] S01 PATCH room price",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-08] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-08] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-09": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 204"
+      },
+      {
+        "assertion": "room still exists",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-09] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-09] S01 DELETE room anonymous",
+        "status": 204
+      },
+      {
+        "name": "[API-ROM-09] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-09] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-10": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-10] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-10] S01 DELETE room as owner",
+        "status": 204
+      },
+      {
+        "name": "[API-ROM-10] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-10] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-11": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-11] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-11] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-11] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-11] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-12": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-12] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-12] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-12] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-12] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-13": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-13] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-13] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-13] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-13] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-14": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-14] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-14] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-14] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-14] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-15": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-15] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-15] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-15] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-15] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-16": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-16] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-16] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-16] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-16] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-17": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-17] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-17] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-17] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-17] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-18": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-18] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-18] S01 GET rooms",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-18] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-18] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 6,
+    "status": "PASS"
+  },
+  "API-ROM-19": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-19] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-19] S01 Precondition - set stock 0",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-19] S02 GET rooms of hotel",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-19] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-19] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-ROM-20": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-20] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-20] S01 Precondition - set stock 0",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-20] S02 GET rooms-admin",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-20] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-20] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 7,
+    "status": "PASS"
+  },
+  "API-ROM-21": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-21] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-21] S01 GET room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-21] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-21] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-22": {
+    "failures": [
+      {
+        "assertion": "HTTP 404",
+        "message": "expected response to have status code 404 but got 400"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-22] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-22] S01 GET room",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-22] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-22] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-23": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-23] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-23] S01 GET room",
+        "status": 404
+      },
+      {
+        "name": "[API-ROM-23] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-23] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-24": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-24] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-24] S01 GET search",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-24] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-24] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-25": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-25] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-25] S01 GET search",
+        "status": 404
+      },
+      {
+        "name": "[API-ROM-25] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-25] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-26": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-26] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-26] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-26] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-26] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-27": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-27] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-27] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-27] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-27] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-28": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 90",
+        "message": "expected 91 to deeply equal 90"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-28] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-28] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-28] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-28] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-29": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 90",
+        "message": "expected 91 to deeply equal 90"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-29] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-29] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-29] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-29] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-30": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-30] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-30] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-30] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-30] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-31": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-31] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-31] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-31] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-31] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-32": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-32] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-32] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-32] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-32] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-33": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-33] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-33] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-33] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-33] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-34": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-34] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-34] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-34] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-34] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-35": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-35] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-35] S01 POST create",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-35] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-35] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-36": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 90",
+        "message": "expected 91 to deeply equal 90"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-36] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-36] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-36] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-36] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-37": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 90",
+        "message": "expected 91 to deeply equal 90"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-37] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-37] S01 POST create",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-37] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-37] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-38": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-38] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-38] S01 PATCH room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-38] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-38] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-39": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-39] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-39] S01 PATCH room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-39] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-39] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-40": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-40] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-40] S01 PATCH room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-40] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-40] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-41": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-41] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-41] S01 PATCH room",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-41] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-41] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-42": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-42] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-42] S01 PATCH 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-ROM-42] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-42] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-43": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-43] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-43] S01 DELETE 999999",
+        "status": 404
+      },
+      {
+        "name": "[API-ROM-43] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-43] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-44": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-44] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-44] S01 GET amenities",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-44] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-44] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-45": {
+    "failures": [],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-45] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-45] S01 POST amenity",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-45] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-45] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "PASS"
+  },
+  "API-ROM-46": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 0",
+        "message": "expected 1 to deeply equal +0"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-46] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-46] S01 POST amenity",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-46] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-46] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-47": {
+    "failures": [
+      {
+        "assertion": "HTTP 400",
+        "message": "expected response to have status code 400 but got 200"
+      },
+      {
+        "assertion": "row count = 3",
+        "message": "expected 4 to deeply equal 3"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-47] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-47] S01 POST amenity",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-47] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-47] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-48": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 200"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-48] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-48] S01 DELETE amenity",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-48] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-48] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-49": {
+    "failures": [
+      {
+        "assertion": "HTTP 401",
+        "message": "expected response to have status code 401 but got 204"
+      },
+      {
+        "assertion": "row count = 1",
+        "message": "expected +0 to deeply equal 1"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-49] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-49] S01 DELETE room image",
+        "status": 204
+      },
+      {
+        "name": "[API-ROM-49] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-49] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  },
+  "API-ROM-50": {
+    "failures": [
+      {
+        "assertion": "HTTP 404",
+        "message": "expected response to have status code 404 but got 400"
+      }
+    ],
+    "rollback_ok": true,
+    "requests": [
+      {
+        "name": "[API-ROM-50] BEFORE - snapshot DB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-50] S01 GET rooms-booking 999999",
+        "status": 400
+      },
+      {
+        "name": "[API-ROM-50] CHECKDB",
+        "status": 200
+      },
+      {
+        "name": "[API-ROM-50] ROLLBACK - restore DB",
+        "status": 200
+      }
+    ],
+    "assertions": 5,
+    "status": "FAIL"
+  }
+}

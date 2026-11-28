@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="49" time="355.832" timestamp="2026-11-28T23:06:17.621505+07:00" hostname="LumithPC"><testcase classname="tests.system.test_reviews_promos" name="test_submit_review" time="7.278"><failure message="AssertionError: assert (1 == 1 and 5 == 5 and 1 &gt;= 1 and False)&#10; +  where 1 = len([{'rating': 5, 'comment': 'Phòng sạch, nhân viên thân thiện'}])&#10; +  and   False = any(&lt;generator object test_submit_review.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000175DD750860&gt;)">page = &lt;Page url='http://localhost:3000/hotel/grand-palace-hotel-ha-noi-1'&gt;
+data = {'hotel': {'id': 1, 'name': 'Grand Palace Hotel Hà Nội', 'min_price': 1466666.6666666667, 'city_id': 1, ...}, 'rooms':...huẩn', 'price_per_night': 800000.0, 'adults_capacity': 2, ...}, 'promo': {'id': 1, 'title': 'Giảm 10% đặt phòng'}, ...}
+actual = {'text': "DB rows [{'rating': 5, 'comment': 'Phòng sạch, nhân viên thân thiện'}]; shown in list 1; messages []"}
+
+    @case("SYS-RVP-21", "Customer submits a 5-star review", "Use Case (main flow) + CheckDB",
+          "1. Login as customer\n2. Open the hotel page, section 'Đánh giá'\n3. Choose 5 stars, type a comment\n4. Click 'Gửi đánh giá'",
+          "Rating 5; comment 'Phòng sạch, nhân viên thân thiện'",
+          "Success message; the review appears in the list; 1 row in reviews_review (rating 5, service_type 1)")
+    def test_submit_review(page, data, actual):
+        login_fe(page)
+        open_reviews(page, data)
+        write_review(page, 5, "Phòng sạch, nhân viên thân thiện")
+        rows = db_query("SELECT rating, comment FROM reviews_review WHERE service_ref_id=? AND service_type=1",
+                        (data["hotel"]["id"],))
+        shown = page.locator("text=Phòng sạch, nhân viên thân thiện").count()
+        messages = visible_errors(page)
+        actual["text"] = f"DB rows {rows}; shown in list {shown}; messages {messages}"
+&gt;       assert len(rows) == 1 and rows[0]["rating"] == 5 and shown &gt;= 1 and any("thành công" in m.lower() or "success" in m.lower() for m in messages)
+E       AssertionError: assert (1 == 1 and 5 == 5 and 1 &gt;= 1 and False)
+E        +  where 1 = len([{'rating': 5, 'comment': 'Phòng sạch, nhân viên thân thiện'}])
+E        +  and   False = any(&lt;generator object test_submit_review.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000175DD750860&gt;)
+
+tests\system\test_reviews_promos.py:36: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos" name="test_review_without_comment" time="6.383" /><testcase classname="tests.system.test_reviews_promos" name="test_review_as_guest" time="5.333" /><testcase classname="tests.system.test_reviews_promos" name="test_promo_price_on_room" time="2.013" /><testcase classname="tests.system.test_reviews_promos" name="test_expired_promo_hidden" time="2.137" /><testcase classname="tests.system.test_reviews_promos" name="test_promotion_page_hotel_count" time="2.201" /><testcase classname="tests.system.test_reviews_promos" name="test_promotion_price_format" time="1.982"><failure message="AssertionError: assert (['đ 1.466.666,667', 'đ 1.320.000', 'đ 1.906.666,667', 'đ 1.716.000', 'đ 2.346.666,667', 'đ 2.112.000'] and False)&#10; +  where False = all(&lt;generator object test_promotion_price_format.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000175DDB6C3C0&gt;)">page = &lt;Page url='http://localhost:3000/promotions/1'&gt;
+data = {'hotel': {'id': 1, 'name': 'Grand Palace Hotel Hà Nội', 'min_price': 1466666.6666666667, 'city_id': 1, ...}, 'rooms':...huẩn', 'price_per_night': 800000.0, 'adults_capacity': 2, ...}, 'promo': {'id': 1, 'title': 'Giảm 10% đặt phòng'}, ...}
+actual = {'text': "Prices: ['đ 1.466.666,667', 'đ 1.320.000', 'đ 1.906.666,667', 'đ 1.716.000', 'đ 2.346.666,667', 'đ 2.112.000']"}
+
+    @case("SYS-RVP-01", "Price format on the promotion page", "Appendix D - GUI (consistent formats)",
+          "1. Open /promotions/&lt;id&gt;\n2. Read the original and discounted prices of the hotel cards",
+          "Promotion page",
+          "Same VND format as the rest of the site: 'đ 1.320.000' (dot separators, no decimals)")
+    def test_promotion_price_format(page, data, actual):
+        page.goto(f"{FE}/promotions/{data['promo']['id']}")
+        page.wait_for_selector("text=/\\(\\d+ khách sạn\\)/")
+        prices = page.locator("text=/^đ /").all_inner_texts()[:6]
+        actual["text"] = f"Prices: {prices}"
+&gt;       assert prices and all(re.fullmatch(r"đ \d{1,3}(\.\d{3})*", p.strip()) for p in prices)
+E       AssertionError: assert (['đ 1.466.666,667', 'đ 1.320.000', 'đ 1.906.666,667', 'đ 1.716.000', 'đ 2.346.666,667', 'đ 2.112.000'] and False)
+E        +  where False = all(&lt;generator object test_promotion_price_format.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000175DDB6C3C0&gt;)
+
+tests\system\test_reviews_promos.py:120: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos" name="test_admin_room_promotion_list" time="19.391" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_rating_values[SYS-RVP-08]" time="6.924" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_rating_values[SYS-RVP-09]" time="6.962" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_rating_values[SYS-RVP-10]" time="7.007" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_rating_values[SYS-RVP-11]" time="6.889" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_rating_values[SYS-RVP-12]" time="6.953" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_comment_values[SYS-RVP-13]" time="6.953" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_comment_values[SYS-RVP-14]" time="7.178" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_comment_values[SYS-RVP-15]" time="7.129" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_comment_values[SYS-RVP-16]" time="7.000" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_comment_values[SYS-RVP-17]" time="6.876" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_review_effects[SYS-RVP-25]" time="6.905" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_review_effects[SYS-RVP-26]" time="7.094" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_review_effects[SYS-RVP-27]" time="6.933" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_guest_reads_reviews[SYS-RVP-18]" time="9.183" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_review_isolation[SYS-RVP-19]" time="10.799" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_pages[SYS-RVP-28]" time="5.313" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_pages[SYS-RVP-29]" time="5.233" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_pages[SYS-RVP-30]" time="5.177" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_pages[SYS-RVP-31]" time="5.207" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_math[SYS-RVP-32]" time="1.999" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_state_pages[SYS-RVP-33]" time="5.236"><failure message="assert not True">page = &lt;Page url='http://localhost:3000/promotions/1'&gt;
+actual = {'text': 'discount badges shown: True'}, change = 'is_active=0'
+label = 'inactive'
+
+    @pytest.mark.parametrize("change,label", [
+        row("SYS-RVP-33", "Inactive promotion page", "State (inactive)", "Precondition: is_active = 0 (restored after the test)\n1. Open /promotions/&lt;id&gt;",
+            "is_active = 0", "An inactive campaign must not display an active percentage-discount badge on its promotion page", "is_active=0", "inactive"),
+        row("SYS-RVP-34", "Expired promotion page", "State (expired)", "Precondition: end_date = yesterday\n1. Open /promotions/&lt;id&gt;",
+            "end_date = yesterday", "An expired campaign must not display an active percentage-discount badge on its promotion page", "end_date=datetime('now','-1 day')", "expired"),
+    ])
+    def test_promotion_state_pages(page, actual, change, label):
+        pid = promo_ids()[1]
+        db_execute(f"UPDATE promotions_promotion SET {change} WHERE id=?", (pid,))
+        page.goto(f"{FE}/promotions/{pid}")
+        page.wait_for_timeout(3500)
+        body = page.inner_text("body")
+        discounted = bool(re.search(r"\d+%\s*\n?\s*giảm giá", body))
+        actual["text"] = f"discount badges shown: {discounted}"
+&gt;       assert not discounted
+E       assert not True
+
+tests\system\test_reviews_promos_ext.py:178: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_state_pages[SYS-RVP-34]" time="5.233"><failure message="assert not True">page = &lt;Page url='http://localhost:3000/promotions/1'&gt;
+actual = {'text': 'discount badges shown: True'}
+change = "end_date=datetime('now','-1 day')", label = 'expired'
+
+    @pytest.mark.parametrize("change,label", [
+        row("SYS-RVP-33", "Inactive promotion page", "State (inactive)", "Precondition: is_active = 0 (restored after the test)\n1. Open /promotions/&lt;id&gt;",
+            "is_active = 0", "An inactive campaign must not display an active percentage-discount badge on its promotion page", "is_active=0", "inactive"),
+        row("SYS-RVP-34", "Expired promotion page", "State (expired)", "Precondition: end_date = yesterday\n1. Open /promotions/&lt;id&gt;",
+            "end_date = yesterday", "An expired campaign must not display an active percentage-discount badge on its promotion page", "end_date=datetime('now','-1 day')", "expired"),
+    ])
+    def test_promotion_state_pages(page, actual, change, label):
+        pid = promo_ids()[1]
+        db_execute(f"UPDATE promotions_promotion SET {change} WHERE id=?", (pid,))
+        page.goto(f"{FE}/promotions/{pid}")
+        page.wait_for_timeout(3500)
+        body = page.inner_text("body")
+        discounted = bool(re.search(r"\d+%\s*\n?\s*giảm giá", body))
+        actual["text"] = f"discount badges shown: {discounted}"
+&gt;       assert not discounted
+E       assert not True
+
+tests\system\test_reviews_promos_ext.py:178: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos_ext" name="test_promo_period[SYS-RVP-35]" time="2.078" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_search_badge[SYS-RVP-36]" time="1.915"><failure message="AssertionError: assert '10%' in '(76 đánh giá)\nGrand Palace Hotel Hà Nội\n71 Đường Chính, Hà Nội\nĐiểm nổi bật nhất:\n1.466.666,67 VND\nmỗi đêm\nXem phòng'">page = &lt;Page url='http://localhost:3000/search?cityId=1&amp;startDate=2026-12-10&amp;endDate=2026-12-12&amp;adult=2&amp;child=0&amp;room=1&amp;stay_type=overnight'&gt;
+data = {'hotel': {'id': 1, 'name': 'Grand Palace Hotel Hà Nội', 'min_price': 1466666.6666666667, 'city_id': 1, ...}, 'rooms':...huẩn', 'price_per_night': 800000.0, 'adults_capacity': 2, ...}, 'promo': {'id': 1, 'title': 'Giảm 10% đặt phòng'}, ...}
+actual = {'text': 'Promoted hotel=Grand Palace Hotel Hà Nội; card has 10% badge=False'}
+dummy = 0
+
+    @pytest.mark.parametrize("dummy", [
+        row("SYS-RVP-36", "Promoted hotels show a discount badge in search", "Use Case (content)", "1. Open /search for Hà Nội\n2. Look at the cards",
+            "10 % campaign", "Cards of promoted hotels show the discount", 0),
+    ])
+    def test_search_badge(page, data, actual, dummy):
+        page.goto(f"{FE}/search?cityId={data['hotel']['city_id']}&amp;{data['dates']}")
+        hotel_name = page.get_by_text(data["hotel"]["name"], exact=True)
+        hotel_name.wait_for()
+        card = page.locator(".ant-card").filter(has=hotel_name).first
+        text = card.inner_text()
+        actual["text"] = f"Promoted hotel={data['hotel']['name']}; card has 10% badge={'10%' in text}"
+&gt;       assert "10%" in text
+E       AssertionError: assert '10%' in '(76 đánh giá)\nGrand Palace Hotel Hà Nội\n71 Đường Chính, Hà Nội\nĐiểm nổi bật nhất:\n1.466.666,67 VND\nmỗi đêm\nXem phòng'
+
+tests\system\test_reviews_promos_ext.py:205: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos_ext" name="test_admin_promo_checks[SYS-RVP-39]" time="19.293" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_admin_promo_checks[SYS-RVP-04]" time="21.094" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_admin_promo_checks[SYS-RVP-20]" time="22.605" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_admin_promo_checks[SYS-RVP-05]" time="20.415" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_home_promo_link[SYS-RVP-02]" time="4.547" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_edit_review[SYS-RVP-37]" time="8.180" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_no_edit_for_others[SYS-RVP-40]" time="11.336" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_load_time[SYS-RVP-41]" time="1.954" /><testcase classname="tests.system.test_reviews_promos_ext" name="test_promotion_mobile[SYS-RVP-03]" time="5.145"><failure message="assert 794 &lt;= 391">page = &lt;Page url='http://localhost:3000/promotions/1'&gt;
+actual = {'text': 'scrollWidth 794'}, dummy = 0
+
+    @pytest.mark.parametrize("dummy", [
+        row("SYS-RVP-03", "Promotion page on a phone screen", "Appendix D - GUI (resize)", "1. Open the promotion page at 390 px", "390 x 844", "No horizontal scrolling", 0),
+    ])
+    def test_promotion_mobile(page, actual, dummy):
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.goto(f"{FE}/promotions/{promo_ids()[1]}")
+        page.wait_for_timeout(3500)
+        w = page.evaluate("document.documentElement.scrollWidth")
+        actual["text"] = f"scrollWidth {w}"
+&gt;       assert w &lt;= 391
+E       assert 794 &lt;= 391
+
+tests\system\test_reviews_promos_ext.py:328: AssertionError</failure></testcase><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_comment_upper_bound[SYS-RVP-42]" time="6.962" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_comment_upper_bound[SYS-RVP-43]" time="6.917" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_missing_rating" time="7.023" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_review_delete_confirmation[SYS-RVP-45]" time="8.661" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_review_delete_confirmation[SYS-RVP-46]" time="8.848" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_ineligible_room_promotion[SYS-RVP-47]" time="2.285" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_ineligible_room_promotion[SYS-RVP-48]" time="2.779" /><testcase classname="tests.system.test_reviews_promos_boundaries" name="test_ineligible_room_promotion[SYS-RVP-49]" time="2.632" /></testsuite></testsuites>

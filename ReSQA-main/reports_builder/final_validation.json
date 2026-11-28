@@ -1,0 +1,130 @@
+{
+  "checks_passed": 19539,
+  "stats": {
+    "unit": {
+      "total": 228,
+      "pass": 174,
+      "fail": 54,
+      "error": 0,
+      "na": 0,
+      "not_run": 0,
+      "executed": 228,
+      "conclusive": 228,
+      "pass_rate": 0.7631578947368421
+    },
+    "api": {
+      "total": 214,
+      "pass": 146,
+      "fail": 68,
+      "error": 0,
+      "na": 0,
+      "not_run": 0,
+      "executed": 214,
+      "conclusive": 214,
+      "pass_rate": 0.6822429906542056
+    },
+    "system": {
+      "total": 49,
+      "pass": 43,
+      "fail": 6,
+      "error": 0,
+      "na": 0,
+      "not_run": 0,
+      "executed": 49,
+      "conclusive": 49,
+      "pass_rate": 0.8775510204081632
+    }
+  },
+  "focused": {
+    "unit": {
+      "Promotions": {
+        "total": 59,
+        "pass": 44,
+        "fail": 15,
+        "error": 0,
+        "na": 0,
+        "not_run": 0,
+        "executed": 59,
+        "conclusive": 59,
+        "pass_rate": 0.7457627118644068
+      },
+      "Reviews": {
+        "total": 14,
+        "pass": 8,
+        "fail": 6,
+        "error": 0,
+        "na": 0,
+        "not_run": 0,
+        "executed": 14,
+        "conclusive": 14,
+        "pass_rate": 0.5714285714285714
+      }
+    },
+    "api": {
+      "Promotions": {
+        "total": 50,
+        "pass": 36,
+        "fail": 14,
+        "error": 0,
+        "na": 0,
+        "not_run": 0,
+        "executed": 50,
+        "conclusive": 50,
+        "pass_rate": 0.72
+      },
+      "Reviews": {
+        "total": 14,
+        "pass": 8,
+        "fail": 6,
+        "error": 0,
+        "na": 0,
+        "not_run": 0,
+        "executed": 14,
+        "conclusive": 14,
+        "pass_rate": 0.5714285714285714
+      }
+    },
+    "system": {
+      "Reviews_Promos": {
+        "total": 49,
+        "pass": 43,
+        "fail": 6,
+        "error": 0,
+        "na": 0,
+        "not_run": 0,
+        "executed": 49,
+        "conclusive": 49,
+        "pass_rate": 0.8775510204081632
+      }
+    }
+  },
+  "rollback": {
+    "unit": {
+      "total": 228,
+      "verified": 228
+    },
+    "api": {
+      "total": 214,
+      "verified": 214
+    },
+    "system": {
+      "total": 49,
+      "verified": 49
+    }
+  },
+  "coverage": {
+    "covered_lines": 1904,
+    "num_statements": 3005,
+    "percent_covered": 63.36106489184692,
+    "percent_covered_display": "63.36",
+    "missing_lines": 1101,
+    "excluded_lines": 0,
+    "percent_statements_covered": 63.36106489184692,
+    "percent_statements_covered_display": "63.36"
+  },
+  "limits": [
+    "Only Reviews_Promos GUI cases were rerun; other GUI modules retain supplied historical results.",
+    "No enabled-AI accuracy, Stripe payment or JMeter/Selenium execution claimed.",
+    "Main Word/plan and member contribution sections were left outside the latest focused revision."
+  ]
+}

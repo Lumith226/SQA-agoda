@@ -1,0 +1,34 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+coverage.xml
+*.sqlite3
+*.sqlite3-journal
+.env
+.env.local
+.env.*.local
+
+# Node / React
+node_modules/
+dist/
+build/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE / OS / Temp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+api-tests/reports/newman.json
+api-tests/reports/newman.html

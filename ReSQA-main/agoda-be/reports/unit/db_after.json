@@ -1,0 +1,4295 @@
+{
+ "test_ut_bkg_01_booking_code_generated_and_unique": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_02_create_hotel_booking_via_api": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_03_rejected_booking_leaves_no_orphan_row": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "test_ut_bkg_04_same_room_bookable_for_non_overlapping_dates": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "test_ut_bkg_05_refund_without_policy_is_full_amount": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1500000.0
+   }
+  ]
+ },
+ "test_ut_bkg_06_partial_refund_percentage": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_07_cancel_paid_booking_full_refund": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_08_cancel_twice_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_09_cancel_with_no_refund_policy": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_10_cancel_restores_room_inventory": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 4000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_51_model_str_methods": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_52_hotel_booking_serializer_and_update": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "test_ut_bkg_53_hotel_refund_helpers_and_edge_branches": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_54_hotel_rebook_and_guard": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 3,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "test_ut_bkg_55_hotel_refund_policy_crud_and_list": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-11": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 3,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 4,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 5,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 6,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 7,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 8,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 9,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 10,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 11,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 12,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-12": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-13": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-14": {
+  "observation": "Transaction is rollback-only after application error; HTTP response retained; post-test rollback is audited separately."
+ },
+ "UT-BKG-15": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-BKG-16": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-BKG-17": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-BKG-18": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-BKG-19": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-BKG-20": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-BKG-21": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-BKG-22": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": null,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-23": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 2,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 3,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-24": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 2,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 3,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-25": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 2,
+    "service_type": 2,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   },
+   {
+    "id": 3,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-26": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-27": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-28": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-29": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-30": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-31": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-32": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-33": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-34": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-35": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-36": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-37": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-38": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-39": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-40": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-BKG-41": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-BKG-42": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "UT-BKG-43": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 1440000.0
+   }
+  ]
+ },
+ "UT-BKG-44": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 500000.0
+   }
+  ]
+ },
+ "UT-BKG-45": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 4,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 250000.0
+   }
+  ]
+ },
+ "UT-BKG-46": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 4,
+    "user": 1,
+    "discount_amount": 0.0,
+    "final_price": 200000.0
+   }
+  ]
+ },
+ "UT-BKG-47": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-BKG-48": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-BKG-49": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-BKG-50": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_01_weighted_score_formula_persisted": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_02_sentiment_score_without_reviews_is_zero": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_03_min_price_is_cheapest_available_room": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_04_min_price_reset_to_zero_when_last_room_deleted": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_05_create_hotel_with_images_persists_rows": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_06_create_hotel_without_name_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_07_create_hotel_requires_authentication": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_08_search_hotel_by_name": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_09_interaction_upsert_updates_hotel_totals": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_htl_10_upsert_rejects_nonexistent_hotel": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-HTL-11": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-12": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-13": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-14": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 3.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-15": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-16": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-17": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-18": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-19": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-20": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-21": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-22": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-23": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-24": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-25": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-26": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-27": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-HTL-28": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-HTL-29": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 6.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-30": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": -1.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-31": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-32": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-HTL-33": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-34": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-35": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-36": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-37": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-38": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-39": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-40": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-41": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-42": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-HTL-43": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-44": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-45": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-46": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-47": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-48": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   },
+   {
+    "id": 2,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-49": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-HTL-50": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_01_create_hotel_promotion_with_rooms": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Giảm giá mùa đông",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:34.017671+00:00",
+    "end_date": "2026-12-28 15:54:34.017671+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   },
+   {
+    "id": 2,
+    "promotion": 1,
+    "room": 2,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_02_percent_only_promotion_accepted": {
+  "observation": "Transaction is rollback-only after application error; HTTP response retained; post-test rollback is audited separately."
+ },
+ "test_ut_prm_03_hotel_promotion_without_rooms_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_04_end_date_before_start_date_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Giảm giá mùa đông",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-28 15:54:35.835080+00:00",
+    "end_date": "2026-11-23 15:54:35.835080+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_05_discount_percent_above_100_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Giảm giá mùa đông",
+    "discount_percent": 101.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:36.620103+00:00",
+    "end_date": "2026-12-28 15:54:36.620103+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 101.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_06_unknown_promotion_type_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_07_unknown_room_leaves_no_orphan_promotion": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Giảm giá mùa đông",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:37.401163+00:00",
+    "end_date": "2026-12-28 15:54:37.401163+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_08_best_active_promotion_selected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "10%",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:37.773357+00:00",
+    "end_date": "2026-12-28 15:54:37.773357+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "25%",
+    "discount_percent": 25.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:37.774356+00:00",
+    "end_date": "2026-12-28 15:54:37.774356+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   },
+   {
+    "id": 2,
+    "promotion": 2,
+    "room": 1,
+    "discount_percent": 25.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_09_inactive_promotion_ignored": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 30.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:38.127037+00:00",
+    "end_date": "2026-12-28 15:54:38.127037+00:00",
+    "is_active": false
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 30.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_10_percent_discount_capped_by_amount": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 50.0,
+    "discount_amount": 300000.0,
+    "start_date": "2026-11-27 15:54:38.816390+00:00",
+    "end_date": "2026-12-28 15:54:38.816390+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 50.0,
+    "discount_amount": 300000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 300000.0,
+    "final_price": 1700000.0
+   }
+  ]
+ },
+ "UT-PRM-51": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:39.169264+00:00",
+    "end_date": "2026-12-28 15:54:39.169264+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-52": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:39.523600+00:00",
+    "end_date": "2026-12-28 15:54:39.523600+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 25.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-53": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 0.0,
+    "discount_amount": 100000.0,
+    "start_date": "2026-11-27 15:54:39.876463+00:00",
+    "end_date": "2026-12-28 15:54:39.876463+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-54": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 0.0,
+    "discount_amount": 100000.0,
+    "start_date": "2026-11-27 15:54:40.234966+00:00",
+    "end_date": "2026-12-28 15:54:40.234966+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 50000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_55_expired_promotion_ignored": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-25 15:54:40.600002+00:00",
+    "end_date": "2026-11-27 15:54:40.600002+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_56_promotion_at_exact_end": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:40.946979+00:00",
+    "end_date": "2026-11-28 15:54:40.946979+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-57": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-58": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "test_ut_prm_59_anonymous_creation_is_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Giảm giá mùa đông",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:42.043670+00:00",
+    "end_date": "2026-12-28 15:54:42.043670+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-11": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-12": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-13": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-14": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-15": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-16": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-17": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-18": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-19": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-20": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": -10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": -10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-21": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": -1.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": -1.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-22": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 100.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 100.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-23": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-24": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-28 15:53:47.295038+00:00",
+    "end_date": "2026-11-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-25": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 35.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-26": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 20.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-27": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "KM UT",
+    "discount_percent": 20.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:53:47.295038+00:00",
+    "end_date": "2026-12-28 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-28": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 30.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-29 15:54:52.238896+00:00",
+    "end_date": "2026-12-28 15:54:52.238896+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 30.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-29": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 0.0,
+    "discount_amount": 200000.0,
+    "start_date": "2026-11-27 15:54:52.593990+00:00",
+    "end_date": "2026-12-28 15:54:52.593990+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 200000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-30": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:52.947451+00:00",
+    "end_date": "2026-12-28 15:54:52.947451+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 40.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-31": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-32": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.689621+00:00",
+    "end_date": "2026-12-28 15:54:53.689621+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 30.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.691128+00:00",
+    "end_date": "2026-12-28 15:54:53.691128+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-33": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "A hotel",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.699163+00:00",
+    "end_date": "2026-12-28 15:54:53.699163+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "B flight",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.699163+00:00",
+    "end_date": "2026-12-28 15:54:53.699163+00:00",
+    "is_active": true
+   },
+   {
+    "id": 3,
+    "title": "C expired",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-08 15:54:53.699163+00:00",
+    "end_date": "2026-11-18 15:54:53.699163+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-34": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "A hotel",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.712393+00:00",
+    "end_date": "2026-12-28 15:54:53.712393+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "B flight",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.713536+00:00",
+    "end_date": "2026-12-28 15:54:53.713536+00:00",
+    "is_active": true
+   },
+   {
+    "id": 3,
+    "title": "C expired",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-08 15:54:53.713536+00:00",
+    "end_date": "2026-11-18 15:54:53.713536+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-35": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "A hotel",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.730048+00:00",
+    "end_date": "2026-12-28 15:54:53.730048+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "B flight",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.730048+00:00",
+    "end_date": "2026-12-28 15:54:53.730048+00:00",
+    "is_active": true
+   },
+   {
+    "id": 3,
+    "title": "C expired",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-08 15:54:53.731047+00:00",
+    "end_date": "2026-11-18 15:54:53.731047+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-36": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "A hotel",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.744213+00:00",
+    "end_date": "2026-12-28 15:54:53.744213+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "B flight",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:53.744213+00:00",
+    "end_date": "2026-12-28 15:54:53.744213+00:00",
+    "is_active": true
+   },
+   {
+    "id": 3,
+    "title": "C expired",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-08 15:54:53.744213+00:00",
+    "end_date": "2026-11-18 15:54:53.744213+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-37": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ },
+ "UT-PRM-38": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Mới",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:54.504328+00:00",
+    "end_date": "2026-12-28 15:54:54.504328+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-39": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Hack",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:55.209158+00:00",
+    "end_date": "2026-12-28 15:54:55.209158+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-40": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:55.925910+00:00",
+    "end_date": "2026-11-23 15:53:47.295038+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-41": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-42": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-43": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:58.072340+00:00",
+    "end_date": "2026-12-28 15:54:58.072340+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 15.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-44": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:58.789814+00:00",
+    "end_date": "2026-12-28 15:54:58.789814+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 15.0,
+    "discount_amount": 0.0
+   },
+   {
+    "id": 2,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 15.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-45": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:54:59.514569+00:00",
+    "end_date": "2026-12-28 15:54:59.514569+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 15.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-PRM-46": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "P0",
+    "discount_percent": 0.0,
+    "discount_amount": 250000.0,
+    "start_date": "2026-11-27 15:55:00.226502+00:00",
+    "end_date": "2026-12-28 15:55:00.226502+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 250000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 250000.0,
+    "final_price": 1750000.0
+   }
+  ]
+ },
+ "UT-PRM-47": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "P0",
+    "discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:00.922169+00:00",
+    "end_date": "2026-12-28 15:55:00.922169+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-PRM-48": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "P0",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:01.646232+00:00",
+    "end_date": "2026-12-28 15:55:01.646232+00:00",
+    "is_active": true
+   },
+   {
+    "id": 2,
+    "title": "P1",
+    "discount_percent": 25.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:01.647230+00:00",
+    "end_date": "2026-12-28 15:55:01.647230+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   },
+   {
+    "id": 2,
+    "promotion": 2,
+    "room": 1,
+    "discount_percent": 25.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 500000.0,
+    "final_price": 1500000.0
+   }
+  ]
+ },
+ "UT-PRM-49": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "P0",
+    "discount_percent": 50.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:02.466166+00:00",
+    "end_date": "2026-12-28 15:55:02.466166+00:00",
+    "is_active": false
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 50.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-PRM-50": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "P0",
+    "discount_percent": 30.0,
+    "discount_amount": 1000000.0,
+    "start_date": "2026-11-27 15:55:03.184965+00:00",
+    "end_date": "2026-12-28 15:55:03.184965+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 30.0,
+    "discount_amount": 1000000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 600000.0,
+    "final_price": 1400000.0
+   }
+  ]
+ },
+ "test_ut_rev_01_model_resolves_hotel": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": "Model probe"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_02_serializer_representation": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 4,
+    "comment": "Original review"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_03_customer_creates_review": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": "Clean room"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_04_guest_cannot_create": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-05": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 0,
+    "comment": "Clean room"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-06": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 6,
+    "comment": "Clean room"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 6.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-07": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": ""
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-08": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": ""
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_09_author_edits_same_row": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": "Edited"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_10_other_user_cannot_edit": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 2,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 4,
+    "comment": "Unauthorized edit"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_11_author_deletes_last_review": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rev_12_other_user_cannot_delete": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 0.0,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-13": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": "Phòng đẹp 🌊"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-REV-14": {
+  "reviews.Review": [
+   {
+    "id": 1,
+    "user": 1,
+    "service_type": 1,
+    "service_ref_id": 1,
+    "rating": 5,
+    "comment": "<script>alert('x')</script>"
+   }
+  ],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 5.0,
+    "review_count": 1
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_01_zero_inventory_marks_room_unavailable": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_02_expired_room_marks_room_unavailable": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_03_decrease_inventory_never_negative": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_04_booking_price_is_nights_x_price_x_rooms": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 4000000.0
+   }
+  ]
+ },
+ "test_ut_rom_05_active_percent_promotion_applied": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 10.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:15.656806+00:00",
+    "end_date": "2026-12-28 15:55:15.656806+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 10.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 200000.0,
+    "final_price": 1800000.0
+   }
+  ]
+ },
+ "test_ut_rom_06_expired_promotion_not_applied": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 50.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-18 15:55:16.445520+00:00",
+    "end_date": "2026-11-27 15:55:16.445520+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 50.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "test_ut_rom_07_checkout_before_checkin_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_08_zero_guests_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_09_negative_price_room_rejected": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "test_ut_rom_10_anonymous_cannot_delete_room": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-11": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-12": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-13": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-14": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-15": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-16": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-17": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-18": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-19": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-20": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-21": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "UT-ROM-22": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 3000000.0
+   }
+  ]
+ },
+ "UT-ROM-23": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 7000000.0
+   }
+  ]
+ },
+ "UT-ROM-24": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 6000000.0
+   }
+  ]
+ },
+ "UT-ROM-25": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 800000.0
+   }
+  ]
+ },
+ "UT-ROM-26": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 0.0,
+    "discount_amount": 100000.0,
+    "start_date": "2026-11-27 15:55:25.972085+00:00",
+    "end_date": "2026-12-28 15:55:25.972085+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 100000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 100000.0,
+    "final_price": 900000.0
+   }
+  ]
+ },
+ "UT-ROM-27": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 0.0,
+    "discount_amount": 5000000.0,
+    "start_date": "2026-11-27 15:55:26.713992+00:00",
+    "end_date": "2026-12-28 15:55:26.713992+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 0.0,
+    "discount_amount": 5000000.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 1000000.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-ROM-28": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 100.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-27 15:55:27.514960+00:00",
+    "end_date": "2026-12-28 15:55:27.514960+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 100.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 1000000.0,
+    "final_price": 0.0
+   }
+  ]
+ },
+ "UT-ROM-29": {
+  "reviews.Review": [],
+  "promotions.Promotion": [
+   {
+    "id": 1,
+    "title": "Khuyến mãi UT",
+    "discount_percent": 30.0,
+    "discount_amount": 0.0,
+    "start_date": "2026-11-29 15:55:28.243508+00:00",
+    "end_date": "2026-12-28 15:55:28.243508+00:00",
+    "is_active": true
+   }
+  ],
+  "promotions.RoomPromotion": [
+   {
+    "id": 1,
+    "promotion": 1,
+    "room": 1,
+    "discount_percent": 30.0,
+    "discount_amount": 0.0
+   }
+  ],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 1000000.0
+   }
+  ]
+ },
+ "UT-ROM-30": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-31": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-32": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-33": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-34": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-35": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-36": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-37": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-ROM-38": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": [
+   {
+    "id": 1,
+    "service_type": 1,
+    "user": 2,
+    "discount_amount": 0.0,
+    "final_price": 2000000.0
+   }
+  ]
+ },
+ "UT-ROM-39": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-40": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-41": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-42": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-43": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-44": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-45": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-46": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-47": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-48": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-49": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [
+   {
+    "id": 1,
+    "avg_star": 4.5,
+    "review_count": 0
+   }
+  ],
+  "bookings.Booking": []
+ },
+ "UT-ROM-50": {
+  "reviews.Review": [],
+  "promotions.Promotion": [],
+  "promotions.RoomPromotion": [],
+  "hotels.Hotel": [],
+  "bookings.Booking": []
+ }
+}
