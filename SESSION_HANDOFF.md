@@ -17,6 +17,8 @@
 |---|---|
 | Bản ôn nhanh Reviews | `Study_Reviews/01_On_nhanh_Reviews.html` |
 | Bảng tra ca và ảnh Evidence | `Study_Reviews/02_Tra_case_Reviews.html` |
+| Căn cứ và bằng chứng cho 13 ca FAIL | `Study_Reviews/03_Giai_thich_tat_ca_ca_FAIL.html` |
+| Thao tác trên web cho 25 ca System | `Study_Reviews/04_Thao_tac_System_Test_Reviews.html` |
 | Pytest Reviews | `ReSQA-main/agoda-be/tests/unit/test_reviews.py` |
 | Mã được test | `ReSQA-main/agoda-be/reviews/models.py`, `serializers.py`, `views.py` |
 | API test Reviews | `ReSQA-main/api-tests/cases_reviews.py` và collection cùng thư mục |

@@ -2,6 +2,8 @@
 
 **Reviews là chức năng đánh giá khách sạn.** Khách đăng nhập, chọn sao, viết bình luận và bấm gửi. Từ một luồng đó bạn có thể giải thích giao diện, API, DB và mã Python. Phần ôn và demo dưới đây chỉ dùng các ca Reviews.
 
+Nếu giảng viên tập trung hỏi các ca FAIL, đọc [vấn đáp đủ 13 ca FAIL](03_Giai_thich_tat_ca_ca_FAIL.html) trước. Khi cần bấm thử trên web, mở [hướng dẫn thao tác đủ 25 ca System](04_Thao_tac_System_Test_Reviews.html).
+
 **Câu mở đầu để nói với giảng viên**
 
 > Em chọn module Reviews. Em kiểm tra việc gửi, xem, sửa và xóa đánh giá khách sạn. Em dùng pytest để kiểm tra hàm và thành phần Django, Postman/Newman để kiểm tra API, và trình duyệt để kiểm tra thao tác của người dùng.
