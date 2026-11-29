@@ -206,10 +206,10 @@ class RoomPromotionSerializer(serializers.ModelSerializer):
             "effective_discount_amount",
         ]
         read_only_fields = ["room"]
-
+    # SQA test case IDs (target): UT-PRM-51, UT-PRM-52
     def get_effective_discount_percent(self, obj):
         return obj.discount_percent or obj.promotion.discount_percent
-
+    # SQA test case IDs (target): UT-PRM-53, UT-PRM-54
     def get_effective_discount_amount(self, obj):
         return obj.discount_amount or obj.promotion.discount_amount
 

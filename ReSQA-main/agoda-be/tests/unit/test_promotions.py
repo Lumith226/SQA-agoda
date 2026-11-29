@@ -22,7 +22,7 @@ def promo_payload(rooms, **overrides):
     payload.update(overrides)
     return payload
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_01_create_hotel_promotion_with_rooms(admin_api, make_room):
     # Test Case ID: UT-PRM-01
     # Objective: POST create-details (type=hotel) creates 1 Promotion + 1 RoomPromotion per room
@@ -36,7 +36,7 @@ def test_ut_prm_01_create_hotel_promotion_with_rooms(admin_api, make_room):
     assert set(RoomPromotion.objects.filter(promotion=promotion)
                .values_list("room_id", flat=True)) == {room_a.id, room_b.id}
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_02_percent_only_promotion_accepted(admin_api, make_room):
     # Test Case ID: UT-PRM-02
     # Objective: discount_amount is optional - a percent-only promotion is created (HTTP 201, not 500)
@@ -51,7 +51,7 @@ def test_ut_prm_02_percent_only_promotion_accepted(admin_api, make_room):
     assert response.status_code == 201
     assert Promotion.objects.filter(title="Giảm giá mùa đông").count() == 1  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_03_hotel_promotion_without_rooms_rejected(admin_api):
     # Test Case ID: UT-PRM-03
     # Objective: type=hotel with empty rooms list -> HTTP 400, no Promotion row
@@ -61,7 +61,7 @@ def test_ut_prm_03_hotel_promotion_without_rooms_rejected(admin_api):
     assert "rooms is required" in str(response.data)
     assert Promotion.objects.count() == 0  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_04_end_date_before_start_date_rejected(admin_api, make_room):
     # Test Case ID: UT-PRM-04
     # Objective: end_date earlier than start_date is invalid -> HTTP 400, no row
@@ -74,7 +74,7 @@ def test_ut_prm_04_end_date_before_start_date_rejected(admin_api, make_room):
     assert response.status_code == 400
     assert Promotion.objects.count() == 0  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_05_discount_percent_above_100_rejected(admin_api, make_room):
     # Test Case ID: UT-PRM-05
     # Objective: BVA - discount_percent = 101 is outside [0, 100] -> HTTP 400, no row
@@ -84,7 +84,7 @@ def test_ut_prm_05_discount_percent_above_100_rejected(admin_api, make_room):
     assert response.status_code == 400
     assert Promotion.objects.count() == 0  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_06_unknown_promotion_type_rejected(admin_api):
     # Test Case ID: UT-PRM-06
     # Objective: type outside {hotel, flight, activity, car} -> HTTP 400
@@ -94,7 +94,7 @@ def test_ut_prm_06_unknown_promotion_type_rejected(admin_api):
     assert "type" in response.data
     assert Promotion.objects.count() == 0  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_07_unknown_room_leaves_no_orphan_promotion(admin_api):
     # Test Case ID: UT-PRM-07
     # Objective: every room id is invalid -> HTTP 400 AND the Promotion header is not kept
@@ -103,7 +103,7 @@ def test_ut_prm_07_unknown_room_leaves_no_orphan_promotion(admin_api):
     assert response.status_code == 400
     assert Promotion.objects.count() == 0  # CheckDB: must be atomic
 
-
+# Code under test: rooms/models.py::Room.get_active_promotion
 def test_ut_prm_08_best_active_promotion_selected(make_room, make_promotion):
     # Test Case ID: UT-PRM-08
     # Objective: among active promotions the highest percent wins (10% vs 25% -> 25%)
@@ -117,7 +117,7 @@ def test_ut_prm_08_best_active_promotion_selected(make_room, make_promotion):
 
     assert best["title"] == "25%" and best["discount_percent"] == 25
 
-
+# Code under test: rooms/models.py::Room.get_active_promotion
 def test_ut_prm_09_inactive_promotion_ignored(make_room, make_promotion):
     # Test Case ID: UT-PRM-09
     # Objective: a promotion with is_active = False is never applied
@@ -127,7 +127,7 @@ def test_ut_prm_09_inactive_promotion_ignored(make_room, make_promotion):
 
     assert room.get_active_promotion() is None
 
-
+# Code under test: rooms/models.py::RoomBookingDetail.save
 def test_ut_prm_10_percent_discount_capped_by_amount(make_room, make_booking, make_promotion):
     # Test Case ID: UT-PRM-10
     # Objective: 50% of 2,000,000 = 1,000,000 but capped at 300,000 -> final 1,700,000

@@ -1,0 +1,144 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+django: version: 4.2.21, settings: agoda_be.local_settings (from env)
+rootdir: C:\Users\Admin\Downloads\UnitTest\work\coverage_reviews_only
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.7, cov-7.1.0, django-4.14.0, json-report-1.5.0, metadata-3.1.1
+collected 14 items
+
+tests\unit\test_reviews.py ....FFFF.F.F..                                [100%]
+
+================================== FAILURES ===================================
+____________________ test_review_invalid_rating[UT-REV-05] ____________________
+
+customer_api = <rest_framework.test.APIClient object at 0x000002C67BC93DD0>
+hotel = <Hotel: Khách sạn Biển Xanh>, rating = 0
+
+    @pytest.mark.parametrize("rating",[
+        # Test Case ID: UT-REV-05 — just below minimum 1.
+        tc("UT-REV-05","Reject rating zero","rating=0; valid comment","HTTP 400; no review row","BVA (min-1)",0),
+        # Test Case ID: UT-REV-06 — just above maximum 5.
+        tc("UT-REV-06","Reject rating six","rating=6; valid comment","HTTP 400; no review row","BVA (max+1)",6),
+    ])
+    def test_review_invalid_rating(customer_api,hotel,rating):
+        response=customer_api.post(CREATE,review_payload(hotel,rating=rating),format="json")
+>       assert response.status_code==400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:67: AssertionError
+____________________ test_review_invalid_rating[UT-REV-06] ____________________
+
+customer_api = <rest_framework.test.APIClient object at 0x000002C67BCFB4A0>
+hotel = <Hotel: Khách sạn Biển Xanh>, rating = 6
+
+    @pytest.mark.parametrize("rating",[
+        # Test Case ID: UT-REV-05 — just below minimum 1.
+        tc("UT-REV-05","Reject rating zero","rating=0; valid comment","HTTP 400; no review row","BVA (min-1)",0),
+        # Test Case ID: UT-REV-06 — just above maximum 5.
+        tc("UT-REV-06","Reject rating six","rating=6; valid comment","HTTP 400; no review row","BVA (max+1)",6),
+    ])
+    def test_review_invalid_rating(customer_api,hotel,rating):
+        response=customer_api.post(CREATE,review_payload(hotel,rating=rating),format="json")
+>       assert response.status_code==400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:67: AssertionError
+____________________ test_review_blank_comment[UT-REV-07] _____________________
+
+customer_api = <rest_framework.test.APIClient object at 0x000002C67BDCA420>
+hotel = <Hotel: Khách sạn Biển Xanh>, comment = ''
+
+    @pytest.mark.parametrize("comment",[
+        # Test Case ID: UT-REV-07 — required comment missing.
+        tc("UT-REV-07","Reject empty review comment","5 stars; empty comment","HTTP 400; no review row","EP (empty input)",""),
+        # Test Case ID: UT-REV-08 — trim must not turn an accepted comment into empty data.
+        tc("UT-REV-08","Reject whitespace-only review comment","5 stars; five spaces","HTTP 400; no review row","EP (whitespace)","     "),
+    ])
+    def test_review_blank_comment(customer_api,hotel,comment):
+        response=customer_api.post(CREATE,review_payload(hotel,comment=comment),format="json")
+>       assert response.status_code==400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:79: AssertionError
+____________________ test_review_blank_comment[UT-REV-08] _____________________
+
+customer_api = <rest_framework.test.APIClient object at 0x000002C67BDC8680>
+hotel = <Hotel: Khách sạn Biển Xanh>, comment = '     '
+
+    @pytest.mark.parametrize("comment",[
+        # Test Case ID: UT-REV-07 — required comment missing.
+        tc("UT-REV-07","Reject empty review comment","5 stars; empty comment","HTTP 400; no review row","EP (empty input)",""),
+        # Test Case ID: UT-REV-08 — trim must not turn an accepted comment into empty data.
+        tc("UT-REV-08","Reject whitespace-only review comment","5 stars; five spaces","HTTP 400; no review row","EP (whitespace)","     "),
+    ])
+    def test_review_blank_comment(customer_api,hotel,comment):
+        response=customer_api.post(CREATE,review_payload(hotel,comment=comment),format="json")
+>       assert response.status_code==400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:79: AssertionError
+____________________ test_ut_rev_10_other_user_cannot_edit ____________________
+
+auth_api = <rest_framework.test.APIClient object at 0x000002C67BDC9F10>
+own_review = <Review: Review(customer_ut) - Hotel #1>
+
+    def test_ut_rev_10_other_user_cannot_edit(auth_api,own_review):
+        # Test Case ID: UT-REV-10
+        # Objective: a different authenticated owner cannot alter the customer's review.
+        response=auth_api.patch(f"/api/reviews/reviews/{own_review.pk}/update/",{"comment":"Unauthorized edit"},format="json")
+>       assert response.status_code in (403,404)
+E       assert 200 in (403, 404)
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:97: AssertionError
+___________________ test_ut_rev_12_other_user_cannot_delete ___________________
+
+auth_api = <rest_framework.test.APIClient object at 0x000002C67BE30C80>
+own_review = <Review: Review(customer_ut) - Hotel #1>
+
+    def test_ut_rev_12_other_user_cannot_delete(auth_api,own_review):
+        # Test Case ID: UT-REV-12
+        # Objective: another authenticated user must not delete the author's review.
+        response=auth_api.delete(f"/api/reviews/reviews/{own_review.pk}/delete/")
+>       assert response.status_code in (403,404)
+E       assert 200 in (403, 404)
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:115: AssertionError
+- generated xml file: C:\Users\Admin\Downloads\UnitTest\work\coverage_reviews_only\reports\unit\junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                        Stmts   Miss   Cover   Missing
+----------------------------------------------------------
+bookings\models.py             53      8  84.91%   32-37, 40, 54, 76
+bookings\serializers.py        94     53  43.62%   68-73, 78-83, 88-94, 99-104, 109-117, 121-135, 138-156
+bookings\views.py             366    304  16.94%   55, 78-89, 92-99, 109-250, 263-274, 277, 282-349, 353-378, 383-469, 486-686, 710-720, 723-732, 742-746, 756-762, 772-774
+hotels\models.py               85      8  90.59%   53-61, 89-90, 101, 125
+hotels\serializers.py          56      3  94.64%   36-38
+hotels\views.py               367    274  25.34%   36-122, 126-131, 156-351, 361-375, 393-395, 411-427, 443-454, 470-482, 485-487, 503-550, 571-572, 589-596, 614-637, 640-643, 662-668, 671-674
+promotions\models.py           55      5  90.91%   30, 52, 70, 88, 110
+promotions\serializers.py     281    128  54.45%   38, 41, 44-81, 105, 108, 111-190, 211, 214, 249, 252, 311-330, 364-394
+promotions\views.py           703    529  24.75%   42, 70-100, 103-110, 131-145, 148-296, 311-673, 689-763, 766-773, 790-803, 820-822, 838-889, 892-901, 918-930, 950-954, 970-985, 1002-1004, 1020-1071, 1074-1081, 1098-1110, 1130-1134, 1150-1163, 1180-1182, 1198-1251, 1254-1263, 1280-1292, 1312-1316, 1332-1347, 1364-1366, 1382-1435, 1438-1447, 1464-1478, 1490-1529, 1542-1546, 1562-1577, 1594-1596, 1608-1631
+reviews\models.py              26      4  84.62%   40, 49-51
+reviews\serializers.py         63     23  63.49%   51-52, 57, 60, 67-72, 78-83, 92-102
+reviews\views.py              289    123  57.44%   23-25, 42-71, 75-80, 105-144, 165, 167, 183, 192, 241, 243, 264-302, 329-332, 352, 451, 453, 475-489, 529, 575-624
+rooms\models.py               128     71  44.53%   42, 45, 48-55, 59-60, 63-66, 69-96, 113, 124, 156-218, 223
+rooms\serializers.py           86     31  63.95%   28, 31, 49, 52, 55-67, 123-157
+rooms\views.py                353    261  26.06%   32, 54-142, 145-153, 170-257, 260-268, 282-382, 397-412, 420-434, 449-465, 480-481, 496-503, 520-558, 561-574, 595-598, 615-627, 645-658, 676-678, 693-706
+----------------------------------------------------------
+TOTAL                        3005   1825  39.27%
+Coverage HTML written to dir reports/unit/htmlcov
+Coverage JSON written to file reports/unit/coverage.json
+=========================== short test summary info ===========================
+FAILED tests/unit/test_reviews.py::test_review_invalid_rating[UT-REV-05] - as...
+FAILED tests/unit/test_reviews.py::test_review_invalid_rating[UT-REV-06] - as...
+FAILED tests/unit/test_reviews.py::test_review_blank_comment[UT-REV-07] - ass...
+FAILED tests/unit/test_reviews.py::test_review_blank_comment[UT-REV-08] - ass...
+FAILED tests/unit/test_reviews.py::test_ut_rev_10_other_user_cannot_edit - as...
+FAILED tests/unit/test_reviews.py::test_ut_rev_12_other_user_cannot_delete - ...
+======================== 6 failed, 8 passed in 15.71s =========================

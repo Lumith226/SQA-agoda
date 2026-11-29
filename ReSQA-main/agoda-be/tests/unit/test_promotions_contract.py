@@ -9,7 +9,7 @@ from .casebook import tc
 
 pytestmark=pytest.mark.django_db
 
-
+# Code under test: promotions/serializers.py::RoomPromotionSerializer.get_effective_discount_percent | promotions/serializers.py::RoomPromotionSerializer.get_effective_discount_amount
 @pytest.mark.parametrize("header_percent,header_amount,room_percent,room_amount,field,expected",[
     # Test Case ID: UT-PRM-51 — 0 is the documented room-level inheritance sentinel.
     tc("UT-PRM-51","Room percent inherits the header when zero","header 10%; room percent 0","effective_discount_percent=10","Decision rule (inheritance)",10,0,0,0,"effective_discount_percent",10),
@@ -28,7 +28,7 @@ def test_room_promotion_effective_values(make_promotion,make_room,header_percent
     saved=RoomPromotion.objects.get(pk=link.pk)  # CheckDB: serialization must not change input values.
     assert saved.discount_percent==room_percent and saved.discount_amount==room_amount
 
-
+# Code under test: rooms/models.py::Room.get_active_promotion
 def test_ut_prm_55_expired_promotion_ignored(make_room,make_promotion):
     # Test Case ID: UT-PRM-55
     # Objective: expired campaigns cannot be selected by Room.get_active_promotion.
@@ -38,7 +38,7 @@ def test_ut_prm_55_expired_promotion_ignored(make_room,make_promotion):
     assert room.get_active_promotion() is None
     assert RoomPromotion.objects.filter(room=room).count()==1  # CheckDB: filtering does not delete historical links.
 
-
+# Code under test: rooms/models.py::Room.get_active_promotion
 def test_ut_prm_56_promotion_at_exact_end(make_room,make_promotion):
     # Test Case ID: UT-PRM-56
     # Objective: the specified inclusive end boundary remains eligible at exactly end_date.
@@ -52,7 +52,7 @@ def test_ut_prm_56_promotion_at_exact_end(make_room,make_promotion):
     promotion.refresh_from_db()
     assert promotion.end_date==instant  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionUpdateView.update | promotions/views.py::PromotionDeleteView.destroy
 @pytest.mark.parametrize("method,suffix",[
     # Test Case ID: UT-PRM-57 — missing update target.
     tc("UT-PRM-57","Admin update of absent promotion","PATCH id=999999 with Admin JWT","HTTP 404; no promotion inserted","EP (missing resource)","patch","update"),
@@ -64,7 +64,7 @@ def test_missing_admin_promotion(admin_api,method,suffix):
     assert response.status_code==404
     assert Promotion.objects.count()==0  # CheckDB
 
-
+# Code under test: promotions/views.py::PromotionCreateView.create
 def test_ut_prm_59_anonymous_creation_is_rejected(api,make_room):
     # Test Case ID: UT-PRM-59
     # Objective: creating a campaign is a management action; guests must not insert campaign/link rows.

@@ -148,7 +148,7 @@ class ReviewCreateView(generics.CreateAPIView):
     queryset = Review.objects.all().order_by("-created_at")
     serializer_class = ReviewSerializer
     permission_classes = [IsAuthenticated]
-
+    # SQA test case IDs (target): UT-REV-03, UT-REV-04, UT-REV-05, UT-REV-06, UT-REV-07, UT-REV-08, UT-REV-13, UT-REV-14
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -433,7 +433,7 @@ class ReviewUpdateView(generics.UpdateAPIView):
     # 🔹 Update chính
     # =========================
     @transaction.atomic
-    def update(self, request, *args, **kwargs):
+    def update(self, request, *args, **kwargs):  # SQA test case IDs (target): UT-REV-09, UT-REV-10
         review = self.get_object()
         serializer = self.get_serializer(review, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
@@ -507,7 +507,7 @@ class ReviewDeleteView(generics.DestroyAPIView):
     queryset = Review.objects.all().order_by("-created_at")
     serializer_class = ReviewSerializer
     permission_classes = [IsAuthenticated]
-
+    # SQA test case IDs (target): UT-REV-11, UT-REV-12
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
         service_type = instance.service_type

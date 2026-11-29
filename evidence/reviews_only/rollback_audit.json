@@ -1,0 +1,72 @@
+[
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_01_model_resolves_hotel",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_02_serializer_representation",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_03_customer_creates_review",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_04_guest_cannot_create",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_invalid_rating[UT-REV-05]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_invalid_rating[UT-REV-06]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_blank_comment[UT-REV-07]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_blank_comment[UT-REV-08]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_09_author_edits_same_row",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_10_other_user_cannot_edit",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_11_author_deletes_last_review",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_ut_rev_12_other_user_cannot_delete",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_text_storage[UT-REV-13]",
+    "rollback_ok": true,
+    "changed_tables": []
+  },
+  {
+    "test": "tests/unit/test_reviews.py::test_review_text_storage[UT-REV-14]",
+    "rollback_ok": true,
+    "changed_tables": []
+  }
+]

@@ -1,0 +1,59 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+django: version: 4.2.21, settings: agoda_be.local_settings (from env)
+rootdir: C:\Users\Admin\Downloads\UnitTest\work\coverage_recheck_20261129\demo
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.7, cov-7.1.0, django-4.14.0, json-report-1.5.0, metadata-3.1.1
+collected 6 items
+
+tests\unit\test_reviews.py ...F                                          [ 66%]
+tests\unit\test_promotions.py .                                          [ 83%]
+tests\unit\test_promotions_contract.py .                                 [100%]
+
+================================== FAILURES ===================================
+____________________ test_review_invalid_rating[UT-REV-05] ____________________
+
+customer_api = <rest_framework.test.APIClient object at 0x00000225B11AB8F0>
+hotel = <Hotel: Khách sạn Biển Xanh>, rating = 0
+
+    @pytest.mark.parametrize("rating",[
+        # Test Case ID: UT-REV-05 — just below minimum 1.
+        tc("UT-REV-05","Reject rating zero","rating=0; valid comment","HTTP 400; no review row","BVA (min-1)",0),
+        # Test Case ID: UT-REV-06 — just above maximum 5.
+        tc("UT-REV-06","Reject rating six","rating=6; valid comment","HTTP 400; no review row","BVA (max+1)",6),
+    ])
+    def test_review_invalid_rating(customer_api,hotel,rating):
+        response=customer_api.post(CREATE,review_payload(hotel,rating=rating),format="json")
+>       assert response.status_code==400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+tests\unit\test_reviews.py:67: AssertionError
+- generated xml file: C:\Users\Admin\Downloads\UnitTest\work\coverage_recheck_20261129\demo\reports\unit\junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                        Stmts   Miss   Cover   Missing
+----------------------------------------------------------
+bookings\models.py             53      8  84.91%   32-37, 40, 54, 76
+bookings\serializers.py        94     53  43.62%   68-73, 78-83, 88-94, 99-104, 109-117, 121-135, 138-156
+bookings\views.py             366    304  16.94%   55, 78-89, 92-99, 109-250, 263-274, 277, 282-349, 353-378, 383-469, 486-686, 710-720, 723-732, 742-746, 756-762, 772-774
+hotels\models.py               85      4  95.29%   89-90, 101, 125
+hotels\serializers.py          56      3  94.64%   36-38
+hotels\views.py               367    274  25.34%   36-122, 126-131, 156-351, 361-375, 393-395, 411-427, 443-454, 470-482, 485-487, 503-550, 571-572, 589-596, 614-637, 640-643, 662-668, 671-674
+promotions\models.py           55      5  90.91%   30, 52, 70, 88, 110
+promotions\serializers.py     281    126  55.16%   38, 41, 44-81, 105, 108, 111-190, 249, 252, 311-330, 364-394
+promotions\views.py           703    529  24.75%   42, 70-100, 103-110, 131-145, 148-296, 311-673, 689-763, 766-773, 790-803, 820-822, 838-889, 892-901, 918-930, 950-954, 970-985, 1002-1004, 1020-1071, 1074-1081, 1098-1110, 1130-1134, 1150-1163, 1180-1182, 1198-1251, 1254-1263, 1280-1292, 1312-1316, 1332-1347, 1364-1366, 1382-1435, 1438-1447, 1464-1478, 1490-1529, 1542-1546, 1562-1577, 1594-1596, 1608-1631
+reviews\models.py              26      5  80.77%   35, 40, 49-51
+reviews\serializers.py         63     23  63.49%   51-52, 57, 60, 67-72, 78-83, 92-102
+reviews\views.py              289    187  35.29%   23-25, 42-71, 75-80, 105-144, 165, 167, 183, 192, 241, 243, 264-302, 329-332, 350-381, 387-430, 437-494, 512-629
+rooms\models.py               128     59  53.91%   42, 45, 50, 59-60, 63-66, 86-96, 113, 124, 156-218, 223
+rooms\serializers.py           86     31  63.95%   28, 31, 49, 52, 55-67, 123-157
+rooms\views.py                353    261  26.06%   32, 54-142, 145-153, 170-257, 260-268, 282-382, 397-412, 420-434, 449-465, 480-481, 496-503, 520-558, 561-574, 595-598, 615-627, 645-658, 676-678, 693-706
+----------------------------------------------------------
+TOTAL                        3005   1872  37.70%
+Coverage HTML written to dir reports/unit/htmlcov
+Coverage JSON written to file reports/unit/coverage.json
+=========================== short test summary info ===========================
+FAILED tests/unit/test_reviews.py::test_review_invalid_rating[UT-REV-05] - as...
+======================== 1 failed, 5 passed in 10.99s =========================

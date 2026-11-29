@@ -156,7 +156,7 @@ class ActivityDate(models.Model):
 
     def __str__(self):
         return f"{self.date_launch}, {self.activity_package.name}"
-
+    # SQA test case IDs (target): UT-PRM-32
     def get_active_promotion(self):
         """Lấy promotion active cho ActivityDate này"""
         from promotions.models import ActivityPromotion

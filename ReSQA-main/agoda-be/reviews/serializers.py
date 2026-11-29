@@ -81,7 +81,7 @@ class ReviewSerializer(serializers.ModelSerializer):
         if not handbook:
             return None
         return HandbookSerializer(handbook, context=self.context).data
-
+    # SQA test case IDs (target): UT-REV-02
     def to_representation(self, instance):
         """Chỉ giữ field tương ứng với service_type"""
         ret = super().to_representation(instance)

@@ -18,7 +18,7 @@ def review_payload(hotel, rating=5, comment="Clean room"):
 def own_review(customer,hotel):
     return Review.objects.create(user=customer,service_type=1,service_ref_id=hotel.id,rating=4,comment="Original review",sentiment="neutral")
 
-
+# Code under test: reviews/models.py::Review.get_service_instance
 def test_ut_rev_01_model_resolves_hotel(customer,hotel):
     # Test Case ID: UT-REV-01
     # Objective: the generic service reference resolves to the exact hotel, without writing extra rows.
@@ -27,7 +27,7 @@ def test_ut_rev_01_model_resolves_hotel(customer,hotel):
     assert Review.objects.get(pk=review.pk).comment == "Model probe"  # CheckDB
     assert Review.objects.count() == 1
 
-
+# Code under test: reviews/serializers.py::ReviewSerializer.to_representation
 def test_ut_rev_02_serializer_representation(own_review,hotel):
     # Test Case ID: UT-REV-02
     # Objective: a hotel review exposes hotel_detail and omits unrelated activity/handbook details.
@@ -36,7 +36,7 @@ def test_ut_rev_02_serializer_representation(own_review,hotel):
     assert "activity_detail" not in data and "handbook_detail" not in data
     assert Review.objects.get(pk=own_review.pk).service_ref_id == hotel.id  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewCreateView.create
 def test_ut_rev_03_customer_creates_review(customer_api,customer,hotel):
     # Test Case ID: UT-REV-03
     # Objective: one valid review is stored under its authenticated author and updates hotel statistics.
@@ -47,7 +47,7 @@ def test_ut_rev_03_customer_creates_review(customer_api,customer,hotel):
     assert (review.user_id,review.service_ref_id,review.rating,review.comment)==(customer.id,hotel.id,5,"Clean room")
     assert hotel.review_count==1 and hotel.avg_star==5  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewCreateView.create
 def test_ut_rev_04_guest_cannot_create(api,hotel):
     # Test Case ID: UT-REV-04
     # Objective: unauthenticated creation returns 401 and does not write a review.
@@ -55,7 +55,7 @@ def test_ut_rev_04_guest_cannot_create(api,hotel):
     assert response.status_code==401
     assert Review.objects.count()==0  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewCreateView.create
 @pytest.mark.parametrize("rating",[
     # Test Case ID: UT-REV-05 — just below minimum 1.
     tc("UT-REV-05","Reject rating zero","rating=0; valid comment","HTTP 400; no review row","BVA (min-1)",0),
@@ -67,7 +67,7 @@ def test_review_invalid_rating(customer_api,hotel,rating):
     assert response.status_code==400
     assert Review.objects.count()==0  # CheckDB: rejection must not leave a stored review.
 
-
+# Code under test: reviews/views.py::ReviewCreateView.create
 @pytest.mark.parametrize("comment",[
     # Test Case ID: UT-REV-07 — required comment missing.
     tc("UT-REV-07","Reject empty review comment","5 stars; empty comment","HTTP 400; no review row","EP (empty input)",""),
@@ -79,7 +79,7 @@ def test_review_blank_comment(customer_api,hotel,comment):
     assert response.status_code==400
     assert Review.objects.count()==0  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewUpdateView.update
 def test_ut_rev_09_author_edits_same_row(customer_api,own_review,hotel):
     # Test Case ID: UT-REV-09
     # Objective: editing changes the same row and recalculates statistics, without duplicate insertion.
@@ -89,7 +89,7 @@ def test_ut_rev_09_author_edits_same_row(customer_api,own_review,hotel):
     assert own_review.comment=="Edited" and own_review.rating==5 and Review.objects.count()==1
     assert hotel.review_count==1 and hotel.avg_star==5  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewUpdateView.update
 def test_ut_rev_10_other_user_cannot_edit(auth_api,own_review):
     # Test Case ID: UT-REV-10
     # Objective: a different authenticated owner cannot alter the customer's review.
@@ -98,7 +98,7 @@ def test_ut_rev_10_other_user_cannot_edit(auth_api,own_review):
     own_review.refresh_from_db()
     assert own_review.comment=="Original review" and Review.objects.count()==1  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewDeleteView.destroy
 def test_ut_rev_11_author_deletes_last_review(customer_api,own_review,hotel):
     # Test Case ID: UT-REV-11
     # Objective: delete the author's last review and reset its hotel's aggregate values.
@@ -107,7 +107,7 @@ def test_ut_rev_11_author_deletes_last_review(customer_api,own_review,hotel):
     hotel.refresh_from_db()
     assert Review.objects.count()==0 and hotel.review_count==0 and hotel.avg_star==0  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewDeleteView.destroy
 def test_ut_rev_12_other_user_cannot_delete(auth_api,own_review):
     # Test Case ID: UT-REV-12
     # Objective: another authenticated user must not delete the author's review.
@@ -115,7 +115,7 @@ def test_ut_rev_12_other_user_cannot_delete(auth_api,own_review):
     assert response.status_code in (403,404)
     assert Review.objects.filter(pk=own_review.pk).exists()  # CheckDB
 
-
+# Code under test: reviews/views.py::ReviewCreateView.create
 @pytest.mark.parametrize("comment",[
     # Test Case ID: UT-REV-13 — preserve Unicode text in storage.
     tc("UT-REV-13","Preserve Vietnamese and emoji","Phòng đẹp 🌊; 5 stars","HTTP 200; stored text matches exactly","EP (Unicode)","Phòng đẹp 🌊"),

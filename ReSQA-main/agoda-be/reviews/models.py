@@ -38,7 +38,7 @@ class Review(models.Model):
     def service_type_name(self):
         """Trả về tên hiển thị (label) của service_type"""
         return ServiceType(self.service_type).label
-
+    # SQA test case IDs (target): UT-REV-01
     def get_service_instance(self):
         """Trả về instance cụ thể của dịch vụ"""
         from hotels.models import Hotel

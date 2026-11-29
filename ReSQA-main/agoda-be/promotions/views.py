@@ -65,7 +65,7 @@ class PromotionListCreateView(generics.ListCreateAPIView):
     ).all()
     serializer_class = PromotionSerializer
     pagination_class = PromotionCommonPagination
-
+    # SQA test case IDs (target): UT-PRM-33, UT-PRM-34, UT-PRM-35, UT-PRM-36
     def get_queryset(self):
         queryset = super().get_queryset()
         params = self.request.query_params
@@ -143,7 +143,7 @@ class PromotionDetailView(generics.RetrieveUpdateDestroyAPIView):
         # Hotel filter
         context["city_id"] = q.get("city_id")
         return context
-
+    # SQA test case IDs (target): UT-PRM-37
     def retrieve(self, request, *args, **kwargs):
         response = super().retrieve(request, *args, **kwargs)
         data = response.data
@@ -306,7 +306,7 @@ class PromotionDetailView(generics.RetrieveUpdateDestroyAPIView):
 # Endpoint chung để tạo promotion với cấu trúc mới
 class PromotionCreateView(generics.CreateAPIView):
     serializer_class = PromotionCreateSerializer
-
+    # SQA test case IDs (target): UT-PRM-01, UT-PRM-02, UT-PRM-03, UT-PRM-04, UT-PRM-05, UT-PRM-06, UT-PRM-07, UT-PRM-11, UT-PRM-12, UT-PRM-13, UT-PRM-14, UT-PRM-15, UT-PRM-16, UT-PRM-17, UT-PRM-18, UT-PRM-19, UT-PRM-20, UT-PRM-21, UT-PRM-22, UT-PRM-23, UT-PRM-24, UT-PRM-25, UT-PRM-26, UT-PRM-27, UT-PRM-59
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -785,7 +785,7 @@ class PromotionUpdateView(generics.UpdateAPIView):
     serializer_class = PromotionAdminCreateSerializer
     authentication_classes = [JWTAuthentication]
     permission_classes = []
-
+    # SQA test case IDs (target): UT-PRM-38, UT-PRM-39, UT-PRM-40, UT-PRM-57
     def update(self, request, *args, **kwargs):
         promotion = self.get_object()
         serializer = self.get_serializer(promotion, data=request.data, partial=True)
@@ -815,7 +815,7 @@ class PromotionDeleteView(generics.DestroyAPIView):
     serializer_class = PromotionAdminCreateSerializer
     authentication_classes = [JWTAuthentication]
     permission_classes = []
-
+    # SQA test case IDs (target): UT-PRM-41, UT-PRM-42, UT-PRM-58
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
         self.perform_destroy(instance)
@@ -913,7 +913,7 @@ class RoomPromotionAdminCreateView(generics.CreateAPIView):
     serializer_class = RoomPromotionAdminCreateSerializer
     authentication_classes = [JWTAuthentication]
     permission_classes = []
-
+    # SQA test case IDs (target): UT-PRM-43, UT-PRM-44, UT-PRM-45
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():

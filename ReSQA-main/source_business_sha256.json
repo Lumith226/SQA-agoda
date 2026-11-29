@@ -6,12 +6,12 @@
   "agoda-be\\hotels\\serializers.py": "952f02b6e0694cf611a8ddc9c64a17002975126df3e88cffe1d4e09df7c7c377",
   "agoda-be\\hotels\\views.py": "e90203bafc1e0d9c62d43fd003d83f3e38ec6354d5578513b63e8ca13c0c1e35",
   "agoda-be\\promotions\\models.py": "671a8b079db070f2a90861582f78559c713050d3e47ddaaaf14e5fc8963ca1aa",
-  "agoda-be\\promotions\\serializers.py": "b56e40b9cd0285884dd3f96118796ec5bb0e34623fd6d8dcc78a8a82be3a187b",
-  "agoda-be\\promotions\\views.py": "dd963e7598dcb1f76f30ce192d4f9dcf598957dd0f8c72be136b437dc964a198",
-  "agoda-be\\reviews\\models.py": "2d36d9a12c17ac0a2302cd707a0111b4617c3f68117ac99ca02b01ec840ba6ce",
-  "agoda-be\\reviews\\serializers.py": "6bc686a4e1e87d5fbb286d3eccc148bc822d5f14766186438249c1a77c5e37b4",
-  "agoda-be\\reviews\\views.py": "41d4fdd0d53f7053cf3257d2504785be99d7eb81fb4247e6349178a165e3fba6",
-  "agoda-be\\rooms\\models.py": "3c019def09e18054580fbbe5845302212f993e60a2d84cb24355ce95e8ea6c0a",
+  "agoda-be\\promotions\\serializers.py": "db688c2ce8e98dc17fd82d779ab82f6928ff305e9d8578df9744ea58b8e2decc",
+  "agoda-be\\promotions\\views.py": "7368f82fac0a7b63763c2f127e0a51c523963ea1992bd82fa1eb9f7994a6a36d",
+  "agoda-be\\reviews\\models.py": "2f5aab27912c47baa137c9c1505721752ed64c7737a2276c25424763f951a080",
+  "agoda-be\\reviews\\serializers.py": "758f25019cf601ac28ca5bcfbad481ff4b92d3fe70d609422bab77824b929a9a",
+  "agoda-be\\reviews\\views.py": "a28ce4df9e12138a2a7b0363d2af504f51bb79dfc02b637ead2300257460d54c",
+  "agoda-be\\rooms\\models.py": "bf93f4c09c320da513506403ca296e54521754d4b8c477320771ddd19f84326d",
   "agoda-be\\rooms\\serializers.py": "32dde6c75f01c1a7df6a74693ce0f333495c97e66526dc6701e02fe2a11c8f2d",
   "agoda-be\\rooms\\views.py": "40a317188544ad7c994ee5d28936f493f7ff0d1e556dcf28bee66a59580bd1de"
 }

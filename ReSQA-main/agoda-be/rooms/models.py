@@ -64,7 +64,7 @@ class Room(models.Model):
         super().delete(*args, **kwargs)
         if hotel:
             hotel.update_min_price()
-
+    # SQA test case IDs (target): UT-PRM-08, UT-PRM-09, UT-PRM-28, UT-PRM-29, UT-PRM-30, UT-PRM-31, UT-PRM-55, UT-PRM-56
     def get_active_promotion(self):
         from django.utils import timezone
 
@@ -150,7 +150,7 @@ class RoomBookingDetail(models.Model):
     total_price = models.FloatField(default=0.0)
     discount_amount = models.FloatField(default=0.0)
     final_price = models.FloatField(default=0.0)
-
+    # SQA test case IDs (target): UT-PRM-10, UT-PRM-46, UT-PRM-47, UT-PRM-48, UT-PRM-49, UT-PRM-50
     def save(self, *args, **kwargs):
         # Tự động gán loại phòng nếu chưa có
         if not self.room_type and self.room:

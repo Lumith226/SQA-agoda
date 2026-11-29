@@ -1,0 +1,47 @@
+REVIEWS_PROMOS - VERIFIED TEST-CASE REVISION, 28 NOVEMBER 2026
+
+Updated: 4_system_test.xlsx, 4_unit_test.xlsx, 4_API_test.xlsx,
+4_review.xlsx (selected observations) and 4_BusinessRules.md.
+
+Focused results:
+  System: 49 cases, 43 PASS, 6 FAIL, 0 ERROR, 0 N/A.
+  Unit/component: Promotions 59 + Reviews 14 = 73, 52 PASS, 21 FAIL.
+  API: Promotions 50 + Reviews 14 = 64, 44 PASS, 20 FAIL.
+
+Full unit/component suite: 228 cases, 174 PASS, 54 FAIL.
+Full API suite: 214 cases, 146 PASS, 68 FAIL.
+Statement coverage: 1904/3005 = 63.36%, restricted explicitly to 15 core
+models/serializers/views files in five backend modules. This is not branch
+coverage or pass rate. All per-case and whole-suite cleanup checks succeeded.
+
+Current system FAIL IDs: 01, 03, 21, 33, 34, 36.
+Test 21 persists/displays the review but lacks success feedback.
+Test 14 verifies the actual FE 500-character control using 501 input characters.
+Tests 42/43 verify exact 499/500-character storage. There is no invented universal
+backend length limit. Test 27 verifies the arithmetic mean of real review rows;
+the old weighted-score equality case is retired, not relabelled PASS.
+
+Current Evidence contains 49 fresh images in SYS-RVP-01..49 order, with links
+from case IDs to images and back. Historical unrelated images are retained.
+Case_ID_Map explains reassigned/retired IDs; old cheatsheets use different IDs.
+PASS notes are blank. Actual is separate from Expected. Failure reasons refer
+to canonical defects; multiple cases can expose one underlying defect.
+
+Native evidence is under ReSQA-main/agoda-be/reports and api-tests/reports.
+The test source/config/reporting infrastructure changed; application business
+models, serializers and views did not change to make failures pass.
+
+Study aid outside the English submission:
+Study_Reviews_Promos_20261128/OnTap_Reviews_Promos_VI.pdf
+Study_Reviews_Promos_20261128/OnTap_Reviews_Promos_VI.html
+The HTML contains all 186 focused cases, Vietnamese titles/instructions,
+precise technique locations, original inputs/Expected/Actual and FAIL reasons.
+
+LATEST USER SCOPE
+The user explicitly skipped the contribution/self-grade step and requested
+focused test-case verification plus a study aid. Main Word/plan documents were
+not comprehensively rewritten. Other GUI modules retain historical group
+results; selected review-checklist observations were corrected, with inherited
+verdicts labelled. Full final-submission compliance is not certified here.
+Selenium/JMeter, real Stripe transactions and enabled-AI accuracy were not
+executed in this focused revision. The study aid explains these boundaries.
