@@ -1,12 +1,19 @@
-# Vấn đáp 13 ca FAIL của Reviews
+# Vấn đáp 18 ca FAIL trong phạm vi trình bày
 
-Học theo bốn nhóm bên dưới. Khi cô gọi một mã, chỉ đúng dòng của ca đó và nói **tiêu chí → Expected → Actual → kết luận**. Các mã khớp với workbook trong `Final`.
+Phạm vi hiện tại gồm **6 FAIL System của Reviews và Promotions**, **6 FAIL pytest của Reviews** và **6 FAIL API của Reviews**. Khi cô gọi một mã, chỉ đúng dòng của ca đó và nói **tiêu chí → Expected → Actual → kết luận**. Các mã khớp với workbook trong `Final`. Unit và API của Promotions thuộc hồ sơ nhóm, ngoài phạm vi ôn hiện tại.
 
-## 1. System Test · 1 ca FAIL
+## 1. System Test · 6 ca FAIL
 
 | ID | Vì sao em kỳ vọng như vậy? | Bằng chứng và lý do FAIL |
 |---|---|---|
+| **SYS-RVP-01** | BR-GUI-01 yêu cầu giá trên thẻ khuyến mãi hiển thị theo định dạng VND nguyên, có dấu chấm phân tách hàng nghìn. | Giá gạch ngang hiện `đ 1.466.666,667`, có phần lẻ. FAIL ở định dạng. [Ảnh](../ReSQA-main/agoda-be/reports/system/screenshots/SYS-RVP-01.png) |
+| **SYS-RVP-03** | BR-GUI-02 yêu cầu trang khuyến mãi vừa màn hình **390 × 844 px** và không cuộn ngang. | Log đo chiều rộng nội dung **794 px** ở khung nhìn rộng **390 px**. FAIL vì nội dung tràn ngang. [Ảnh](../ReSQA-main/agoda-be/reports/system/screenshots/SYS-RVP-03.png) |
 | **SYS-RVP-21** | Expected của ca yêu cầu ba điều sau một lần gửi hợp lệ. DB lưu review, danh sách hiển thị review mới và giao diện báo gửi thành công. Thông báo là tiêu chí phản hồi UI của nhóm trong ca này. | Đánh giá 5 sao với bình luận “Phòng sạch, nhân viên thân thiện” đã vào DB và xuất hiện một lần trong danh sách. Log lúc kiểm tra ghi `messages []`, nên thiếu một trong ba điều kiện. FAIL ở phản hồi UI. |
+| **SYS-RVP-33** | BR-PRM-07 yêu cầu trang của chiến dịch đã tắt không hiện nhãn giảm giá đang hoạt động. | Dữ liệu thử có `is_active=0`. Trang chi tiết vẫn hiện nhãn giảm giá. FAIL ở trạng thái hiển thị. [Ảnh](../ReSQA-main/agoda-be/reports/system/screenshots/SYS-RVP-33.png) |
+| **SYS-RVP-34** | BR-PRM-07 cũng áp dụng cho chiến dịch đã hết hạn. | Ngày kết thúc được đặt thành hôm qua trong dữ liệu thử. Trang chi tiết vẫn hiện nhãn giảm giá. FAIL ở trạng thái hiển thị. [Ảnh](../ReSQA-main/agoda-be/reports/system/screenshots/SYS-RVP-34.png) |
+| **SYS-RVP-36** | Theo BR-PRM-08, thẻ kết quả tìm kiếm của khách sạn đang có khuyến mãi phải ghi rõ ưu đãi. | Kết quả tìm kiếm có Grand Palace Hotel Hà Nội nhưng thẻ thiếu nhãn **10%**. FAIL ở thông tin trên thẻ tìm kiếm. [Ảnh](../ReSQA-main/agoda-be/reports/system/screenshots/SYS-RVP-36.png) |
+
+Các tiêu chí về định dạng giá, độ rộng màn hình và nhãn khuyến mãi là tiêu chí nhóm đã ghi. Khi nói ca 33, 34 hoặc 36, chỉ đúng **trang đang được kiểm tra**. Ca 23 kiểm tra giá phòng ở trang khách sạn, còn ca 34 kiểm tra nhãn trên trang chiến dịch. [Căn cứ các tiêu chí](../Final/4_BusinessRules.md)
 
 Câu để nói **“Em kiểm tra cả việc lưu và thông báo. Dữ liệu đã lưu, nhưng tại thời điểm test kiểm tra thì giao diện không có thông báo thành công. Vì Expected yêu cầu đủ cả ba điều kiện, ca FAIL.”**
 

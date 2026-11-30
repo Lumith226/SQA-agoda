@@ -5,7 +5,7 @@
 ## Phạm vi hiện tại
 
 - Đây là bài SQA nhóm 4 về website đặt dịch vụ du lịch gồm Django, React client và Vite admin.
-- Người dùng chọn **Reviews** để vấn đáp vì có đủ CRUD. Promotions thuộc bộ nộp nhóm. System Test giữ sheet chung `Reviews_Promos` với 49 ca, gồm 25 ca Reviews. Unit Test và API Test tách tab Reviews / Promotions.
+- Người dùng chọn **Reviews và Promotions cho phần System Test**, gồm 49 ca trên sheet chung `Reviews_Promos`. Phần vấn đáp pytest, API và J6 tập trung Reviews. Unit Test và API Test tách tab Reviews / Promotions.
 - `Final/4_review.xlsx` có `J6_Reviews` (18 mục, 14 Pass, 4 Fail), `J6_Promos` (2 mục, 2 Fail) và dashboard `J6_Summary`. Cột số thứ tự giữ số gốc từ checklist chung.
 - Hồ sơ tổng hợp ghi 228 pytest ca (174 PASS, 54 FAIL) và 214 API ca (146 PASS, 68 FAIL). Bộ System Reviews_Promos có 43 PASS, 6 FAIL. Các con số chạy này là bằng chứng ngày 28/11/2026, ngoài lần chạy Reviews riêng được nêu dưới.
 - Riêng Reviews có 14 ca pytest và 14 ca API, mỗi bộ 8 PASS, 6 FAIL. Lần chạy riêng pytest Reviews đo 228/378 dòng trong ba tệp Reviews, tức 60,32%. Độ phủ báo cáo toàn nhóm là 1.904/3.005, tức 63,36%, trên 15 tệp. Postman/Newman chưa đo độ phủ dòng code.
@@ -17,8 +17,8 @@
 |---|---|
 | Bản ôn nhanh Reviews | `Study_Reviews/01_On_nhanh_Reviews.html` |
 | Bảng tra ca và ảnh Evidence | `Study_Reviews/02_Tra_case_Reviews.html` |
-| Căn cứ và bằng chứng cho 13 ca FAIL | `Study_Reviews/03_Giai_thich_tat_ca_ca_FAIL.html` |
-| Thao tác trên web cho 25 ca System | `Study_Reviews/04_Thao_tac_System_Test_Reviews.html` |
+| Căn cứ và bằng chứng cho 18 ca FAIL trong phạm vi vấn đáp | `Study_Reviews/03_Giai_thich_tat_ca_ca_FAIL.html` |
+| Thao tác trên web cho 49 ca System | `Study_Reviews/04_Thao_tac_System_Test_Reviews.html` |
 | Pytest Reviews | `ReSQA-main/agoda-be/tests/unit/test_reviews.py` |
 | Mã được test | `ReSQA-main/agoda-be/reviews/models.py`, `serializers.py`, `views.py` |
 | API test Reviews | `ReSQA-main/api-tests/cases_reviews.py` và collection cùng thư mục |

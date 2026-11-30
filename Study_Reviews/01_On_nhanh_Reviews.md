@@ -1,12 +1,12 @@
-# Ôn nhanh module Reviews
+# Ôn nhanh Reviews và Promotions
 
-**Reviews là chức năng đánh giá khách sạn.** Khách đăng nhập, chọn sao, viết bình luận và bấm gửi. Từ một luồng đó bạn có thể giải thích giao diện, API, DB và mã Python. Phần ôn và demo dưới đây chỉ dùng các ca Reviews.
+**Reviews** là chức năng đánh giá khách sạn. **Promotions** là chức năng khuyến mãi. Bạn ôn **System Test của cả hai**, còn **pytest, API và J6** tập trung vào Reviews. System có 49 ca và 6 FAIL, trong đó Reviews có 1 FAIL và Promotions có 5 FAIL. Pytest Reviews và API Reviews mỗi bộ có 6 FAIL.
 
-Nếu giảng viên tập trung hỏi các ca FAIL, đọc [vấn đáp đủ 13 ca FAIL](03_Giai_thich_tat_ca_ca_FAIL.html) trước. Khi cần bấm thử trên web, mở [hướng dẫn thao tác đủ 25 ca System](04_Thao_tac_System_Test_Reviews.html).
+Nếu giảng viên tập trung hỏi các ca FAIL, đọc [vấn đáp đủ 18 ca FAIL trong phần bạn trình bày](03_Giai_thich_tat_ca_ca_FAIL.html) trước. Khi cần bấm thử trên web, mở [hướng dẫn thao tác đủ 49 ca System](04_Thao_tac_System_Test_Reviews.html).
 
 **Câu mở đầu để nói với giảng viên**
 
-> Em chọn module Reviews. Em kiểm tra việc gửi, xem, sửa và xóa đánh giá khách sạn. Em dùng pytest để kiểm tra hàm và thành phần Django, Postman/Newman để kiểm tra API, và trình duyệt để kiểm tra thao tác của người dùng.
+> Phần System Test của em gồm đánh giá khách sạn và khuyến mãi. Phần pytest và API em trình bày về Reviews. Em dùng trình duyệt để kiểm tra thao tác người dùng, pytest để kiểm tra hàm và thành phần Django, và Postman/Newman để kiểm tra giao tiếp HTTP.
 
 ## Tập bốn ví dụ theo thứ tự này
 
@@ -18,6 +18,8 @@ Nếu giảng viên tập trung hỏi các ca FAIL, đọc [vấn đáp đủ 13
 | **API-REV-05 · FAIL** | Em dùng dữ liệu thử có 6 sao. Ca mong HTTP 400 và DB không lưu. Kết quả ghi nhận HTTP 200 và có dòng đánh giá. Sáu là giá trị ngay trên cận hợp lệ 5 sao. |
 
 Muốn thêm một API PASS thì chọn **API-REV-02**. Gửi đánh giá hợp lệ 5 sao, nhận HTTP 200, đối chiếu đúng tác giả, khách sạn và bình luận. Với dữ liệu ban đầu của ca, DB có một đánh giá và điểm trung bình bằng 5.
+
+**Demo thêm Promotions** — **SYS-RVP-22 PASS** vì phòng đang hưởng 10% hiển thị giá gốc 800.000 và giá giảm 720.000. **SYS-RVP-01 FAIL** vì giá gạch ngang trên trang chiến dịch có phần thập phân, trái tiêu chí nhóm yêu cầu định dạng VND nguyên. Hai ca kiểm tra hai điều khác nhau, giá áp dụng và cách hiển thị. [Các bước thao tác](04_Thao_tac_System_Test_Reviews.html)
 
 **Khi demo web**, mở đúng trang khách sạn, vào phần đánh giá và dùng tài khoản thử. Nếu đã có dữ liệu từ lần demo trước, dùng dữ liệu mới hoặc reset fixture để số lượng không trùng. Với ca 21, quan sát ngay sau khi bấm gửi. Một ảnh chụp chỉ ghi lại một thời điểm, nên đối chiếu thêm Actual trong workbook hoặc log chạy khi giải thích thông báo bị thiếu.
 
@@ -61,15 +63,29 @@ Nếu giảng viên hỏi tại sao còn nhiều dòng chưa chạy, bạn có t
 
 ## Code Review J6 của Reviews
 
-Trong file [4_review.xlsx](../Final/4_review.xlsx), mở sheet **J6_Reviews**. Đây là phần đọc mã để kiểm tra các tiêu chí trong checklist. Khi nói về một nhận xét, nêu **tiêu chí**, **đoạn mã đã đọc** và **điều có thể kết luận từ mã**.
+**J6 là đọc code để tìm điểm tốt và rủi ro.** Mở sheet **J6_Reviews**. Checklist có **18 mục, 14 Pass, 4 Fail**. Khi cô hỏi một mục, trả lời ba ý **câu hỏi đang kiểm tra điều gì → em chỉ vào chỗ nào trong code → em kết luận gì**. [Mở 4_review.xlsx](../Final/4_review.xlsx)
 
 **Ví dụ dễ nói là mục 18**. Mở [ReviewUpdateView.update](../ReSQA-main/agoda-be/reviews/views.py#L435) và chỉ vào `@transaction.atomic`. Bạn có thể nói “Em thấy hàm cập nhật review có phạm vi giao dịch rõ. Nếu một ngoại lệ làm khối giao dịch thất bại, các thay đổi trong khối được rollback.” Kết luận này áp dụng cho hàm cập nhật đã đọc.
 
 **Nếu được hỏi về mục FAIL**, mở mục 2. Checklist ghi nhận phần xử lý thống kê và giá trị mặc định khi tắt AI thiếu mô tả ngắn về đầu vào, cập nhật bộ đếm và xử lý lỗi. Đây là nhận xét khi đọc code. Còn FAIL của API-REV-05 là kết quả từ việc chạy yêu cầu và đối chiếu HTTP cùng DB.
+
+## J7 · Review kế hoạch đảm bảo chất lượng
+
+**J7 là đọc kế hoạch SQA và kiểm tra xem nhóm có thể làm theo được không.** Hãy hình dung bạn đưa kế hoạch cho bạn cùng nhóm. Người đó cần biết **test phần nào, ai chịu trách nhiệm, chạy khi nào, khi nào dừng và ghi kết quả ở đâu**. Đây là checklist review tài liệu. Bản nộp ghi đây là đánh giá **lịch sử của SQA Plan v1.0 ngày 14/11/2026**, gồm **22 mục, 9 Pass, 12 Fail, 1 N/A**. Khi nói một lỗi J7, nói rõ đó là nhận xét về phiên bản được ghi trên sheet. [Mở sheet J7](../Final/4_review.xlsx)
+
+| Cô hỏi | Trả lời dễ hiểu |
+|---|---|
+| **Cho ví dụ J7 Pass** | **Mục 3** đọc được tiêu chí kết thúc và điều kiện đánh giá test trong kế hoạch. Người chạy biết cần đối chiếu Actual với Expected và ghi kết quả. |
+| **Cho ví dụ J7 Fail** | **Mục 6** bản kế hoạch chỉ ghi làm trước hạn nộp. Thiếu ngày hoặc mốc cụ thể, nên khó biết lúc nào cần hoàn thành từng phần. |
+| **RACI là gì? Vì sao mục 8 Fail?** | R là người làm, A là người chịu trách nhiệm cuối, C là người được hỏi ý kiến, I là người được báo. Sheet ghi một công việc có hai người giữ vai trò A, nên chưa rõ ai chịu trách nhiệm cuối. |
+| **RTM là gì? Vì sao mục 19 Fail?** | RTM là bảng nối **yêu cầu ↔ mã test**. Ví dụ yêu cầu “khách phải đăng nhập mới gửi được review” nối với `API-REV-03`. J7 ghi bản kế hoạch được review thiếu bảng nối này. |
+| **Vì sao mục 22 N/A?** | Kiểm toán bàn giao thương mại nằm ngoài bài tập học phần. |
+
+Câu trả lời ngắn **“J6 em mở source để xem code được viết thế nào. J7 em mở SQA Plan để xem phạm vi, lịch và trách nhiệm đã đủ rõ chưa.”**
 
 ## Hai câu cuối thường gặp
 
 - **SQA Plan liên quan gì?** Kế hoạch chỉ ra cần kiểm tra việc lưu review, tính điểm và phản hồi trên web. Kết quả chạy và ảnh được gắn theo ID để đối chiếu tiêu chí.
 - **McCall áp dụng thế nào?** **Correctness** là lưu đúng điểm, đúng khách sạn và tính đúng trung bình. **Usability** là phản hồi rõ sau thao tác. Ca 21 cho thấy phần lưu hoạt động nhưng trải nghiệm phản hồi vẫn thiếu.
 
-**Nếu chỉ còn 15 phút**, tập UT-REV-01 mở đúng hai tệp trong 5 phút, tập SYS-RVP-12 và 21 trong 5 phút, rồi dành 5 phút nói lại API-REV-05 và công thức coverage.
+**Nếu chỉ còn 15 phút**, dành 5 phút ôn System 21 và 01, 5 phút tập UT-REV-01 và API-REV-05, rồi 5 phút nhắc lại J6 mục 18, J7 mục 6 và con số coverage Reviews.

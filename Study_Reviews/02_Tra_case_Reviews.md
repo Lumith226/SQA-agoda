@@ -2,7 +2,7 @@
 
 Dùng Ctrl+F để tìm ID. System Test giữ ID SYS-RVP trong hồ sơ nhóm. Trong bảng đó, chỉ các ca liên quan đến đánh giá được trích ra đây.
 
-Mở [hướng dẫn thao tác 25 ca System](04_Thao_tac_System_Test_Reviews.html) để xem từng bước và [vấn đáp 13 ca FAIL](03_Giai_thich_tat_ca_ca_FAIL.html) để đối chiếu Expected, Actual và căn cứ.
+Mở [hướng dẫn thao tác 49 ca System của Reviews và Promotions](04_Thao_tac_System_Test_Reviews.html) và [vấn đáp 18 ca FAIL trong phạm vi trình bày](03_Giai_thich_tat_ca_ca_FAIL.html). Bảng dưới đây giữ các ca Reviews để tra mã và ảnh nhanh.
 
 ## System Test · 25 ca
 
